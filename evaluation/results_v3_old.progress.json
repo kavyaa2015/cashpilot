@@ -1,0 +1,333 @@
+{
+  "cohort": "old",
+  "frozen_input_sha256": {
+    "old_expected_sha256": "e63c1522ae44020843ebda979afbf6797bf4c1fafc3b9a5575183eeafddd1e3a"
+  },
+  "started_at": "2026-12-28T09:24:14.695653+00:00",
+  "results": [
+    {
+      "id": "e01_oct_revenue",
+      "cohort": "old",
+      "question": "What was October revenue?",
+      "first_run_status": "pass",
+      "final_status": "pass",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was 5,250,080.05 INR.\nPossible explanation: The data shows that October revenue was 5,250,080.05 INR.\nTo investigate: No additional investigation required.",
+      "computed": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "facts": [
+          {
+            "id": "revenue_2026_10",
+            "value": 5250080.05,
+            "unit": "INR",
+            "period": "2026-10"
+          }
+        ],
+        "table": [
+          {
+            "month": "2026-10",
+            "revenue": 5250080.05
+          }
+        ],
+        "definition": "Invoice amounts by invoice_date.",
+        "source_files": [
+          "data/invoices.csv",
+          "data/invoice_receipts.csv",
+          "data/vendors.csv",
+          "data/bills.csv",
+          "data/bill_payments.csv",
+          "data/cash_movements.csv",
+          "data/opening_balance.csv"
+        ],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "period": "2026-10",
+        "result_scope": null,
+        "answer": "Observed revenue for October 2026: INR 5,250,080.05."
+      },
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 3.12,
+      "failure_causes": [],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "metric",
+            "operation",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-10",
+                "revenue": 5250080.05
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "result_scope": null,
+            "answer": "Observed revenue for October 2026: INR 5,250,080.05."
+          },
+          "answer": "Observed: October revenue was 5,250,080.05 INR.\nPossible explanation: The data shows that October revenue was 5,250,080.05 INR.\nTo investigate: No additional investigation required.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 3.12,
+          "pass_fail": "pass",
+          "failure_causes": [],
+          "attempt": 1,
+          "cohort": "old"
+        }
+      ]
+    },
+    {
+      "id": "e02_sep_collections",
+      "cohort": "old",
+      "question": "How much did we collect in September?",
+      "first_run_status": "daily_limit",
+      "final_status": "daily_limit",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: collections for September 2026: INR 4,334,766.17.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "computed": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "collections",
+        "facts": [
+          {
+            "id": "collections_2026_09",
+            "value": 4334766.17,
+            "unit": "INR",
+            "period": "2026-09"
+          }
+        ],
+        "table": [
+          {
+            "month": "2026-09",
+            "collections": 4334766.17
+          }
+        ],
+        "definition": "Receipt amounts by receipt_date.",
+        "source_files": [
+          "data/invoices.csv",
+          "data/invoice_receipts.csv",
+          "data/vendors.csv",
+          "data/bills.csv",
+          "data/bill_payments.csv",
+          "data/cash_movements.csv",
+          "data/opening_balance.csv"
+        ],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "period": "2026-09",
+        "result_scope": null,
+        "answer": "Observed collections for September 2026: INR 4,334,766.17."
+      },
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (RateLimitError).",
+      "elapsed_seconds": 4.476,
+      "failure_causes": [
+        "daily_limit:RateLimitError"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "collections",
+            "periods": [
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "collections",
+            "facts": [
+              {
+                "id": "collections_2026_09",
+                "value": 4334766.17,
+                "unit": "INR",
+                "period": "2026-09"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-09",
+                "collections": 4334766.17
+              }
+            ],
+            "definition": "Receipt amounts by receipt_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-09",
+            "result_scope": null,
+            "answer": "Observed collections for September 2026: INR 4,334,766.17."
+          },
+          "answer": "Observed: collections for September 2026: INR 4,334,766.17.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq request or response failed (RateLimitError).",
+          "elapsed_seconds": 4.476,
+          "pass_fail": "daily_limit",
+          "failure_causes": [
+            "daily_limit:RateLimitError"
+          ],
+          "attempt": 1,
+          "cohort": "old"
+        }
+      ]
+    }
+  ],
+  "attempt_rows": [
+    {
+      "id": "e01_oct_revenue",
+      "cohort": "old",
+      "attempt": 1,
+      "question": "What was October revenue?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was 5,250,080.05 INR.\nPossible explanation: The data shows that October revenue was 5,250,080.05 INR.\nTo investigate: No additional investigation required.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "pass",
+      "elapsed_seconds": 3.12,
+      "failure_causes": [],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e02_sep_collections",
+      "cohort": "old",
+      "attempt": 1,
+      "question": "How much did we collect in September?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"collections\", \"periods\": [{\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: collections for September 2026: INR 4,334,766.17.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (RateLimitError).",
+      "pass_fail": "daily_limit",
+      "elapsed_seconds": 4.476,
+      "failure_causes": [
+        "daily_limit:RateLimitError"
+      ],
+      "pause_seconds_before_retry": null
+    }
+  ]
+}

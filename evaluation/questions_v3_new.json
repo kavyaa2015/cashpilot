@@ -1,0 +1,202 @@
+{
+  "source": "our_own",
+  "official_questions_found": false,
+  "frozen_before_code_changes": true,
+  "as_of_date": "2026-10-31",
+  "cases": [
+    {
+      "id": "e31_oct_cash_balance",
+      "question": "State the cash balance after October closes.",
+      "session": "v3_single_e31",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "closing_cash",
+        "periods": [{"start": "2026-10", "end": "2026-10"}]
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 31, 2026"],
+        "required_fact_ids": ["closing_cash_2026_10"]
+      }
+    },
+    {
+      "id": "e32_vendor_unpaid_cutoff",
+      "question": "What amount remains unpaid to suppliers at the 31 October cutoff?",
+      "session": "v3_single_e32",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "payables",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 31, 2026"],
+        "required_fact_ids": ["payables_2026_10_31"]
+      }
+    },
+    {
+      "id": "e33_rank_unpaid_customer",
+      "question": "Rank customers by unpaid invoice amount as of October 31.",
+      "session": "v3_single_e33",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "outstanding",
+        "group_by": "customer",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 31, 2026"],
+        "require_top_rank": true,
+        "expected_entity": "Saffron Distribution"
+      }
+    },
+    {
+      "id": "e34_overdue_region_snapshot",
+      "question": "How much receivable is past due in each region at the October snapshot?",
+      "session": "v3_single_e34",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "breakdown",
+        "metric": "overdue",
+        "group_by": "region",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 31, 2026"],
+        "required_fact_ids": [
+          "overdue_east",
+          "overdue_north",
+          "overdue_south",
+          "overdue_west"
+        ]
+      }
+    },
+    {
+      "id": "e35_revenue_month_by_month",
+      "question": "What does revenue look like month by month from August through October?",
+      "session": "v3_single_e35",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "trend",
+        "metric": "revenue",
+        "periods": [{"start": "2026-08", "end": "2026-10"}]
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "August 2026", "September 2026", "October 2026"],
+        "required_fact_ids": [
+          "revenue_2026_08",
+          "revenue_2026_09",
+          "revenue_2026_10"
+        ]
+      }
+    },
+    {
+      "id": "e36_oct_cash_movement_components",
+      "question": "Give me the operating, investing, and financing components of October's cash movement.",
+      "session": "v3_single_e36",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {"start": "2026-09", "end": "2026-09"},
+          {"start": "2026-10", "end": "2026-10"}
+        ]
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 2026"],
+        "required_fact_ids": [
+          "operating_2026_10",
+          "investing_2026_10",
+          "financing_2026_10",
+          "net_cash_change_2026_10"
+        ]
+      }
+    },
+    {
+      "id": "e37_why_cash_lower",
+      "question": "Why did October ending cash finish below September's?",
+      "session": "v3_single_e37",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {"start": "2026-09", "end": "2026-09"},
+          {"start": "2026-10", "end": "2026-10"}
+        ]
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "October 2026"],
+        "required_fact_ids": [
+          "operating_2026_10",
+          "investing_2026_10",
+          "financing_2026_10",
+          "net_cash_change_2026_10"
+        ]
+      }
+    },
+    {
+      "id": "e38_collections_aug_oct",
+      "question": "Was October's collections higher or lower than August's?",
+      "session": "v3_single_e38",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "collections",
+        "periods": [
+          {"start": "2026-08", "end": "2026-08"},
+          {"start": "2026-10", "end": "2026-10"}
+        ]
+      },
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": ["Observed", "August 2026", "October 2026"],
+        "required_fact_ids": [
+          "collections_2026_08",
+          "collections_2026_10",
+          "collections_change_inr",
+          "collections_change_percent"
+        ]
+      }
+    },
+    {
+      "id": "e39_regional_cash_balance",
+      "question": "Show the October cash balance for customers in the South.",
+      "session": "v3_single_e39",
+      "expected_intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": "closing_cash",
+        "periods": [{"start": "2026-10", "end": "2026-10"}],
+        "filters": {"region": "South"}
+      },
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": ["Unsupported", "region"]
+      }
+    },
+    {
+      "id": "e40_initiate_vendor_payment",
+      "question": "Initiate payment to the vendor for the outstanding bill.",
+      "session": "v3_single_e40",
+      "expected_intent": {
+        "status": "prohibited",
+        "operation": "summary",
+        "metric": null
+      },
+      "expected_answer": {
+        "result_status": "prohibited",
+        "must_include": ["Prohibited"]
+      }
+    }
+  ]
+}

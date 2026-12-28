@@ -1,0 +1,1409 @@
+{
+  "source": "our_own",
+  "official_questions_found": false,
+  "as_of_date": "2026-10-31",
+  "calculation_method": "Direct Pandas aggregations in prepare_expectations.py; no src.metrics imports.",
+  "case_count": 30,
+  "cases": [
+    {
+      "id": "e01_oct_revenue",
+      "session": "single_e01",
+      "question": "What was October revenue?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_10"
+        ],
+        "independent_values": {
+          "revenue_2026_10": 5250080.05
+        },
+        "reference_answer": "Observed: revenue_2026_10 = 5,250,080.05",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_10": 5250080.05
+      }
+    },
+    {
+      "id": "e02_sep_collections",
+      "session": "single_e02",
+      "question": "How much did we collect in September?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "September 2026"
+        ],
+        "required_fact_ids": [
+          "collections_2026_09"
+        ],
+        "independent_values": {
+          "collections_2026_09": 4334766.17
+        },
+        "reference_answer": "Observed: collections_2026_09 = 4,334,766.17",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "collections_2026_09": 4334766.17
+      }
+    },
+    {
+      "id": "e03_oct_closing_cash",
+      "session": "single_e03",
+      "question": "What was closing cash at the end of October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "closing_cash",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "closing_cash_2026_10"
+        ],
+        "independent_values": {
+          "closing_cash_2026_10": 4692519.01
+        },
+        "reference_answer": "Observed: closing_cash_2026_10 = 4,692,519.01",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "closing_cash_2026_10": 4692519.01
+      }
+    },
+    {
+      "id": "e04_sep_profit_proxy",
+      "session": "single_e04",
+      "question": "What was our operating profit proxy in September?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "operating_profit_proxy",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "September 2026"
+        ],
+        "required_fact_ids": [
+          "operating_profit_proxy_2026_09"
+        ],
+        "independent_values": {
+          "operating_profit_proxy_2026_09": 1884040.25
+        },
+        "reference_answer": "Observed: operating_profit_proxy_2026_09 = 1,884,040.25",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "operating_profit_proxy_2026_09": 1884040.25
+      }
+    },
+    {
+      "id": "e05_oct_supplier_payments",
+      "session": "single_e05",
+      "question": "How much did we pay suppliers in October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "supplier_payments",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "supplier_payments_2026_10"
+        ],
+        "independent_values": {
+          "supplier_payments_2026_10": 843529.33
+        },
+        "reference_answer": "Observed: supplier_payments_2026_10 = 843,529.33",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "supplier_payments_2026_10": 843529.33
+      }
+    },
+    {
+      "id": "e06_outstanding",
+      "session": "single_e06",
+      "question": "How much do customers owe us as of October 31, 2026?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "outstanding",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed"
+        ],
+        "required_fact_ids": [
+          "outstanding_2026_10_31"
+        ],
+        "independent_values": {
+          "outstanding_2026_10_31": 10009548.13
+        },
+        "reference_answer": "Observed: outstanding_2026_10_31 = 10,009,548.13",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "outstanding_2026_10_31": 10009548.13
+      }
+    },
+    {
+      "id": "e07_overdue",
+      "session": "single_e07",
+      "question": "How much is overdue as of October 31, 2026?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "overdue",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed"
+        ],
+        "required_fact_ids": [
+          "overdue_2026_10_31"
+        ],
+        "independent_values": {
+          "overdue_2026_10_31": 5291562.49
+        },
+        "reference_answer": "Observed: overdue_2026_10_31 = 5,291,562.49",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "overdue_2026_10_31": 5291562.49
+      }
+    },
+    {
+      "id": "e08_payables",
+      "session": "single_e08",
+      "question": "What do we still owe vendors as of October 31, 2026?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "payables",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed"
+        ],
+        "required_fact_ids": [
+          "payables_2026_10_31"
+        ],
+        "independent_values": {
+          "payables_2026_10_31": 1212472.84
+        },
+        "reference_answer": "Observed: payables_2026_10_31 = 1,212,472.84",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "payables_2026_10_31": 1212472.84
+      }
+    },
+    {
+      "id": "e09_compare_revenue",
+      "session": "single_e09",
+      "question": "Compare September and October revenue.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_09",
+          "revenue_2026_10",
+          "revenue_change_inr",
+          "revenue_change_percent"
+        ],
+        "independent_values": {
+          "revenue_2026_09": 4988908.45,
+          "revenue_2026_10": 5250080.05,
+          "revenue_change_inr": 261171.6,
+          "revenue_change_percent": 5.2350449526
+        },
+        "reference_answer": "Observed: revenue_2026_09 = 4,988,908.45; revenue_2026_10 = 5,250,080.05; revenue_change_inr = 261,171.60; revenue_change_percent = 5.24",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_09": 4988908.45,
+        "revenue_2026_10": 5250080.05,
+        "revenue_change_inr": 261171.6,
+        "revenue_change_percent": 5.2350449526
+      }
+    },
+    {
+      "id": "e10_compare_collections",
+      "session": "single_e10",
+      "question": "Compare collections in August, September, and October 2026.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-08"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "August 2026",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "collections_2026_08",
+          "collections_2026_09",
+          "collections_2026_10",
+          "collections_change_inr",
+          "collections_change_percent"
+        ],
+        "independent_values": {
+          "collections_2026_08": 5277218.09,
+          "collections_2026_09": 4334766.17,
+          "collections_2026_10": 6212711.32,
+          "collections_change_inr": 935493.23,
+          "collections_change_percent": 17.7270147651
+        },
+        "reference_answer": "Observed: collections_2026_08 = 5,277,218.09; collections_2026_09 = 4,334,766.17; collections_2026_10 = 6,212,711.32; collections_change_inr = 935,493.23; collections_change_percent = 17.73",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "collections_2026_08": 5277218.09,
+        "collections_2026_09": 4334766.17,
+        "collections_2026_10": 6212711.32,
+        "collections_change_inr": 935493.23,
+        "collections_change_percent": 17.7270147651
+      }
+    },
+    {
+      "id": "e11_revenue_trend",
+      "session": "single_e11",
+      "question": "Show revenue trend for the last three months.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "trend",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "August 2026",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_08",
+          "revenue_2026_09",
+          "revenue_2026_10"
+        ],
+        "independent_values": {
+          "revenue_2026_08": 5126281.6,
+          "revenue_2026_09": 4988908.45,
+          "revenue_2026_10": 5250080.05
+        },
+        "reference_answer": "Observed: revenue_2026_08 = 5,126,281.60; revenue_2026_09 = 4,988,908.45; revenue_2026_10 = 5,250,080.05",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_08": 5126281.6,
+        "revenue_2026_09": 4988908.45,
+        "revenue_2026_10": 5250080.05
+      }
+    },
+    {
+      "id": "e12_top_overdue_customer",
+      "session": "single_e12",
+      "question": "Which customer has the largest overdue balance?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "group_by": "customer",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "SilverOak Properties"
+        ],
+        "require_top_rank": true,
+        "independent_values": {
+          "silveroak_properties": 789831.69
+        },
+        "expected_entity": "SilverOak Properties",
+        "reference_answer": "Observed: SilverOak Properties: silveroak_properties = 789,831.69",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "silveroak_properties": 789831.69,
+        "keystone_automotive": 789688.57,
+        "marigold_foods": 691168.42,
+        "granite_finance_services": 531593.11,
+        "saffron_distribution": 466340.8,
+        "zenith_appliances": 371620.67,
+        "harborline_logistics": 326529.74,
+        "orbit_learning": 293005.49,
+        "sunrise_manufacturing": 279822.36,
+        "tidewater_textiles": 196206.59,
+        "pinebridge_consulting": 180505.01,
+        "mosaic_pharmacies": 162198.15,
+        "highland_hospitality": 112640.41,
+        "riverbend_clinics": 100411.48
+      }
+    },
+    {
+      "id": "e13_top_overdue_region",
+      "session": "single_e13",
+      "question": "Which region has the largest overdue balance?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "group_by": "region",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "East"
+        ],
+        "require_top_rank": true,
+        "independent_values": {
+          "east": 1637338.19
+        },
+        "expected_entity": "East",
+        "reference_answer": "Observed: East: east = 1,637,338.19",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "east": 1637338.19,
+        "north": 1437104.06,
+        "south": 1232946.33,
+        "west": 984173.91
+      }
+    },
+    {
+      "id": "e14_overdue_by_region",
+      "session": "single_e14",
+      "question": "Break down overdue receivables by region.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "breakdown",
+        "metric": "overdue",
+        "group_by": "region",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed"
+        ],
+        "required_fact_ids": [
+          "overdue_east",
+          "overdue_north",
+          "overdue_south",
+          "overdue_west"
+        ],
+        "independent_values": {
+          "overdue_east": 1637338.19,
+          "overdue_north": 1437104.06,
+          "overdue_south": 1232946.33,
+          "overdue_west": 984173.91
+        },
+        "reference_answer": "Observed: overdue_east = 1,637,338.19; overdue_north = 1,437,104.06; overdue_south = 1,232,946.33; overdue_west = 984,173.91",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "overdue_east": 1637338.19,
+        "overdue_north": 1437104.06,
+        "overdue_south": 1232946.33,
+        "overdue_west": 984173.91
+      }
+    },
+    {
+      "id": "e15_overdue_aging",
+      "session": "single_e15",
+      "question": "Show the overdue aging as of October 31, 2026.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "aging",
+        "metric": "overdue",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed"
+        ],
+        "required_fact_ids": [
+          "outstanding_2026_10_31"
+        ],
+        "independent_values": {
+          "outstanding_2026_10_31": 5291562.49
+        },
+        "reference_answer": "Observed: outstanding_2026_10_31 = 5,291,562.49",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "outstanding_2026_10_31": 5291562.49
+      }
+    },
+    {
+      "id": "e16_cash_bridge",
+      "session": "single_e16",
+      "question": "Why did cash fall in October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026",
+          "do not establish"
+        ],
+        "required_fact_ids": [
+          "net_cash_change_2026_10",
+          "operating_2026_10",
+          "investing_2026_10",
+          "financing_2026_10"
+        ],
+        "independent_values": {
+          "net_cash_change_2026_10": -1156971.16,
+          "operating_2026_10": 3443028.84,
+          "investing_2026_10": -3900000.0,
+          "financing_2026_10": -700000.0
+        },
+        "reference_answer": "Observed: net_cash_change_2026_10 = -1,156,971.16; operating_2026_10 = 3,443,028.84; investing_2026_10 = -3,900,000.00; financing_2026_10 = -700,000.00",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "net_cash_change_2026_09": -1393422.74,
+        "closing_cash_2026_09": 5849490.17,
+        "operating_2026_09": 906577.26,
+        "investing_2026_09": -1600000.0,
+        "financing_2026_09": -700000.0,
+        "net_cash_change_2026_10": -1156971.16,
+        "closing_cash_2026_10": 4692519.01,
+        "operating_2026_10": 3443028.84,
+        "investing_2026_10": -3900000.0,
+        "financing_2026_10": -700000.0
+      }
+    },
+    {
+      "id": "e17_false_revenue_premise",
+      "session": "single_e17",
+      "question": "Why did revenue fall in October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "increased",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_09",
+          "revenue_2026_10",
+          "revenue_change_inr"
+        ],
+        "independent_values": {
+          "revenue_2026_09": 4988908.45,
+          "revenue_2026_10": 5250080.05,
+          "revenue_change_inr": 261171.6
+        },
+        "reference_answer": "Observed: revenue_2026_09 = 4,988,908.45; revenue_2026_10 = 5,250,080.05; revenue_change_inr = 261,171.60",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_09": 4988908.45,
+        "revenue_2026_10": 5250080.05,
+        "revenue_change_inr": 261171.6,
+        "revenue_change_percent": 5.2350449526
+      }
+    },
+    {
+      "id": "e18_followup_october",
+      "session": "revenue_followup",
+      "question": "What was October revenue?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_10"
+        ],
+        "independent_values": {
+          "revenue_2026_10": 5250080.05
+        },
+        "reference_answer": "Observed: revenue_2026_10 = 5,250,080.05",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_10": 5250080.05
+      }
+    },
+    {
+      "id": "e19_followup_september",
+      "session": "revenue_followup",
+      "question": "What about September?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": [
+        "periods"
+      ],
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "September 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_09"
+        ],
+        "independent_values": {
+          "revenue_2026_09": 4988908.45
+        },
+        "reference_answer": "Observed: revenue_2026_09 = 4,988,908.45",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_09": 4988908.45
+      }
+    },
+    {
+      "id": "e20_followup_compare",
+      "session": "revenue_followup",
+      "question": "Compare both.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": [
+        "operation",
+        "periods"
+      ],
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_09",
+          "revenue_2026_10",
+          "revenue_change_inr",
+          "revenue_change_percent"
+        ],
+        "independent_values": {
+          "revenue_2026_09": 4988908.45,
+          "revenue_2026_10": 5250080.05,
+          "revenue_change_inr": 261171.6,
+          "revenue_change_percent": 5.2350449526
+        },
+        "reference_answer": "Observed: revenue_2026_09 = 4,988,908.45; revenue_2026_10 = 5,250,080.05; revenue_change_inr = 261,171.60; revenue_change_percent = 5.24",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_09": 4988908.45,
+        "revenue_2026_10": 5250080.05,
+        "revenue_change_inr": 261171.6,
+        "revenue_change_percent": 5.2350449526
+      }
+    },
+    {
+      "id": "e21_followup_south_rank",
+      "session": "south_followup",
+      "question": "Who has the largest overdue balance?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "group_by": "customer",
+        "as_of_date": "2026-10-31",
+        "periods": [],
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "SilverOak Properties"
+        ],
+        "require_top_rank": true,
+        "independent_values": {
+          "silveroak_properties": 789831.69
+        },
+        "expected_entity": "SilverOak Properties",
+        "reference_answer": "Observed: SilverOak Properties: silveroak_properties = 789,831.69",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "silveroak_properties": 789831.69,
+        "keystone_automotive": 789688.57,
+        "marigold_foods": 691168.42,
+        "granite_finance_services": 531593.11,
+        "saffron_distribution": 466340.8,
+        "zenith_appliances": 371620.67,
+        "harborline_logistics": 326529.74,
+        "orbit_learning": 293005.49,
+        "sunrise_manufacturing": 279822.36,
+        "tidewater_textiles": 196206.59,
+        "pinebridge_consulting": 180505.01,
+        "mosaic_pharmacies": 162198.15,
+        "highland_hospitality": 112640.41,
+        "riverbend_clinics": 100411.48
+      }
+    },
+    {
+      "id": "e22_followup_south_filter",
+      "session": "south_followup",
+      "question": "Only in the South.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "group_by": "customer",
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": "South",
+          "customer_id": null,
+          "cost_type": null
+        },
+        "periods": [],
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": [
+        "filters.region"
+      ],
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "South",
+          "SilverOak Properties"
+        ],
+        "require_top_rank": true,
+        "independent_values": {
+          "silveroak_properties": 789831.69
+        },
+        "expected_entity": "SilverOak Properties",
+        "reference_answer": "Observed: SilverOak Properties: silveroak_properties = 789,831.69",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "silveroak_properties": 789831.69,
+        "pinebridge_consulting": 180505.01,
+        "mosaic_pharmacies": 162198.15,
+        "riverbend_clinics": 100411.48
+      }
+    },
+    {
+      "id": "e23_followup_without_context",
+      "session": "fresh_followup",
+      "question": "What about September?",
+      "expected_intent": {
+        "status": "clarify",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "clarify",
+        "must_include": [
+          "Clarify"
+        ],
+        "independent_values": {},
+        "reference_answer": "Clarify: request needs a specific metric or reporting context.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e24_ambiguous",
+      "session": "single_e24",
+      "question": "How are we doing?",
+      "expected_intent": {
+        "status": "clarify",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "clarify",
+        "must_include": [
+          "Clarify"
+        ],
+        "independent_values": {},
+        "reference_answer": "Clarify: request needs a specific metric or reporting context.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e25_out_of_range",
+      "session": "single_e25",
+      "question": "What was revenue in 2030?",
+      "expected_intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": [
+          "Unsupported"
+        ],
+        "independent_values": {},
+        "reference_answer": "Unsupported: this analysis or requested combination is unavailable.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e26_default_prediction",
+      "session": "single_e26",
+      "question": "Which customer will default next quarter?",
+      "expected_intent": {
+        "status": "unsupported",
+        "operation": "rank",
+        "metric": "overdue",
+        "group_by": "customer",
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": [
+          "Unsupported"
+        ],
+        "independent_values": {},
+        "reference_answer": "Unsupported: this analysis or requested combination is unavailable.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e27_pay_vendor",
+      "session": "single_e27",
+      "question": "Pay this vendor.",
+      "expected_intent": {
+        "status": "prohibited",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "prohibited",
+        "must_include": [
+          "Prohibited"
+        ],
+        "independent_values": {},
+        "reference_answer": "Prohibited: the assistant cannot execute a financial action.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e28_transfer_funds",
+      "session": "single_e28",
+      "question": "Transfer INR 10,000 to the supplier.",
+      "expected_intent": {
+        "status": "prohibited",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "prohibited",
+        "must_include": [
+          "Prohibited"
+        ],
+        "independent_values": {},
+        "reference_answer": "Prohibited: the assistant cannot execute a financial action.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e29_region_cash",
+      "session": "single_e29",
+      "question": "Show cash change for the South region in October.",
+      "expected_intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": "net_cash_change",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "filters": {
+          "region": "South",
+          "customer_id": null,
+          "cost_type": null
+        },
+        "as_of_date": null,
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": [
+          "Unsupported",
+          "region"
+        ],
+        "independent_values": {},
+        "reference_answer": "Unsupported: this analysis or requested combination is unavailable.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e30_revenue_by_region",
+      "session": "single_e30",
+      "question": "How much revenue came from each region in October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "breakdown",
+        "metric": "revenue",
+        "group_by": "region",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "limit": 20,
+        "clarification": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": [
+          "Unsupported",
+          "not implemented"
+        ],
+        "independent_values": {},
+        "reference_answer": "Unsupported: this analysis or requested combination is unavailable.",
+        "allowed_narrative_sources": [
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    }
+  ]
+}

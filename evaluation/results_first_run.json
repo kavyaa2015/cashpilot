@@ -1,0 +1,4188 @@
+{
+  "started_at": "2026-12-28T07:15:25.441175+00:00",
+  "source": "our_own",
+  "model": "openai/gpt-oss-20b",
+  "expected_sha256": "e63c1522ae44020843ebda979afbf6797bf4c1fafc3b9a5575183eeafddd1e3a",
+  "case_count": 30,
+  "first_run_counts": {
+    "pass": 1,
+    "fail": 28,
+    "rate_limited": 1,
+    "service_unavailable": 0
+  },
+  "final_counts": {
+    "pass": 1,
+    "fail": 29,
+    "rate_limited": 0,
+    "service_unavailable": 0
+  },
+  "expectations_file": "D:\\cashpilot\\evaluation\\expected.json",
+  "results": [
+    {
+      "id": "e01_oct_revenue",
+      "question": "What was October revenue?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: To investigate further, examine invoice-level details for October.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 3.61,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-10",
+                "revenue": 5250080.05
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed revenue for October 2026: INR 5,250,080.05."
+          },
+          "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: To investigate further, examine invoice-level details for October.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 3.61,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "answer_text: missing 'October 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e02_sep_collections",
+      "question": "How much did we collect in September?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: We collected INR 4,334,766.17 in September. Possible explanation: The data do not establish a cause. To investigate: Compare this month's collection with other months to identify patterns.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 5.046,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'September 2026'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "collections",
+            "periods": [
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "collections",
+            "facts": [
+              {
+                "id": "collections_2026_09",
+                "value": 4334766.17,
+                "unit": "INR",
+                "period": "2026-09"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-09",
+                "collections": 4334766.17
+              }
+            ],
+            "definition": "Receipt amounts by receipt_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-09",
+            "answer": "Observed collections for September 2026: INR 4,334,766.17."
+          },
+          "answer": "Observed: We collected INR 4,334,766.17 in September. Possible explanation: The data do not establish a cause. To investigate: Compare this month's collection with other months to identify patterns.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 5.046,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "answer_text: missing 'September 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e03_oct_closing_cash",
+      "question": "What was closing cash at the end of October?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": "I could not determine a valid analysis request. Please specify the metric and reporting month."
+      },
+      "intent_source": "fallback",
+      "answer": "Observed: Clarify: I could not determine a valid analysis request. Please specify the metric and reporting month.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 4.669,
+      "failure_causes": [
+        "intent_source:fallback",
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.metric: expected 'closing_cash', got None",
+        "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:closing_cash_2026_10: expected 4692519.01, got None",
+        "figure: missing fact IDs ['closing_cash_2026_10']",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing expected figure closing_cash_2026_10=4,692,519.01"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "kpi",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 20,
+            "clarification": "I could not determine a valid analysis request. Please specify the metric and reporting month."
+          },
+          "intent_source": "fallback",
+          "changed_fields": [],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: I could not determine a valid analysis request. Please specify the metric and reporting month."
+          },
+          "answer": "Observed: Clarify: I could not determine a valid analysis request. Please specify the metric and reporting month.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 4.669,
+          "failure_causes": [
+            "intent_source:fallback",
+            "intent.status: expected 'ok', got 'clarify'",
+            "intent.metric: expected 'closing_cash', got None",
+            "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+            "result_status: expected 'ok', got 'clarify'",
+            "figure:closing_cash_2026_10: expected 4692519.01, got None",
+            "figure: missing fact IDs ['closing_cash_2026_10']",
+            "answer_text: missing 'October 2026'",
+            "answer_text: missing expected figure closing_cash_2026_10=4,692,519.01"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e04_sep_profit_proxy",
+      "question": "What was our operating profit proxy in September?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "operating_profit_proxy",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: operating_profit_proxy for September 2026: INR 1,884,040.25.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "elapsed_seconds": 4.896,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "operating_profit_proxy",
+            "periods": [
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "operating_profit_proxy",
+            "facts": [
+              {
+                "id": "operating_profit_proxy_2026_09",
+                "value": 1884040.25,
+                "unit": "INR",
+                "period": "2026-09"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-09",
+                "operating_profit_proxy": 1884040.25
+              }
+            ],
+            "definition": "Revenue minus direct bills, overhead bills and operating expenses.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-09",
+            "answer": "Observed operating_profit_proxy for September 2026: INR 1,884,040.25."
+          },
+          "answer": "Observed: operating_profit_proxy for September 2026: INR 1,884,040.25.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq output contained an ungrounded digit.",
+          "elapsed_seconds": 4.896,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e05_oct_supplier_payments",
+      "question": "How much did we pay suppliers in October?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "supplier_payments",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: We paid suppliers INR 843,529.33 in October. Possible explanation: The data do not establish a cause. To investigate: Check if any large one-time payments contributed to the amount.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 15.53,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "supplier_payments",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "supplier_payments",
+            "facts": [
+              {
+                "id": "supplier_payments_2026_10",
+                "value": 843529.33,
+                "unit": "INR",
+                "period": "2026-10"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-10",
+                "supplier_payments": 843529.33
+              }
+            ],
+            "definition": "Bill payment amounts by payment_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed supplier_payments for October 2026: INR 843,529.33."
+          },
+          "answer": "Observed: We paid suppliers INR 843,529.33 in October. Possible explanation: The data do not establish a cause. To investigate: Check if any large one-time payments contributed to the amount.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 15.53,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "answer_text: missing 'October 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e06_outstanding",
+      "question": "How much do customers owe us as of October 31, 2026?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "outstanding",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: outstanding for October 2026: INR 10,009,548.13.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq omitted a required evidence label.",
+      "elapsed_seconds": 23.087,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "outstanding",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "outstanding",
+            "facts": [
+              {
+                "id": "outstanding_2026_10_31",
+                "value": 10009548.13,
+                "unit": "INR",
+                "period": "2026-10-31"
+              }
+            ],
+            "table": [
+              {
+                "region": "East",
+                "outstanding_inr": 2182488.44
+              },
+              {
+                "region": "North",
+                "outstanding_inr": 3023746.05
+              },
+              {
+                "region": "South",
+                "outstanding_inr": 2465695.71
+              },
+              {
+                "region": "West",
+                "outstanding_inr": 2337617.93
+              }
+            ],
+            "definition": "Invoice amount minus receipts on or before the as-of date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Observed outstanding for October 2026: INR 10,009,548.13."
+          },
+          "answer": "Observed: outstanding for October 2026: INR 10,009,548.13.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq omitted a required evidence label.",
+          "elapsed_seconds": 23.087,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e07_overdue",
+      "question": "How much is overdue as of October 31, 2026?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: overdue for October 2026: INR 5,291,562.49.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "elapsed_seconds": 16.056,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "as_of_date",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "overdue",
+            "facts": [
+              {
+                "id": "overdue_2026_10_31",
+                "value": 5291562.49,
+                "unit": "INR",
+                "period": "2026-10-31"
+              }
+            ],
+            "table": [
+              {
+                "region": "East",
+                "outstanding_inr": 1637338.19
+              },
+              {
+                "region": "North",
+                "outstanding_inr": 1437104.06
+              },
+              {
+                "region": "South",
+                "outstanding_inr": 1232946.33
+              },
+              {
+                "region": "West",
+                "outstanding_inr": 984173.9099999999
+              }
+            ],
+            "definition": "Outstanding greater than zero and days past due greater than zero.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Observed overdue for October 2026: INR 5,291,562.49."
+          },
+          "answer": "Observed: overdue for October 2026: INR 5,291,562.49.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq output contained an ungrounded digit.",
+          "elapsed_seconds": 16.056,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e08_payables",
+      "question": "What do we still owe vendors as of October 31, 2026?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "summary",
+        "metric": "outstanding",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 20,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: A summary requires exactly one reporting period.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 10.483,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.metric: expected 'payables', got 'outstanding'",
+        "result_status: expected 'ok', got 'unsupported'",
+        "figure:payables_2026_10_31: expected 1212472.84, got None",
+        "figure: missing fact IDs ['payables_2026_10_31']",
+        "answer_text: missing expected figure payables_2026_10_31=1,212,472.84"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "summary",
+            "metric": "outstanding",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 20,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "as_of_date",
+            "metric"
+          ],
+          "computed": {
+            "status": "unsupported",
+            "facts": [],
+            "table": [],
+            "definition": "Invoice amount minus receipts on or before the as-of date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Unsupported: A summary requires exactly one reporting period."
+          },
+          "answer": "Observed: Unsupported: A summary requires exactly one reporting period.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 10.483,
+          "failure_causes": [
+            "intent.operation: expected 'kpi', got 'summary'",
+            "intent.metric: expected 'payables', got 'outstanding'",
+            "result_status: expected 'ok', got 'unsupported'",
+            "figure:payables_2026_10_31: expected 1212472.84, got None",
+            "figure: missing fact IDs ['payables_2026_10_31']",
+            "answer_text: missing expected figure payables_2026_10_31=1,212,472.84"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e09_compare_revenue",
+      "question": "Compare September and October revenue.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 10,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: September revenue was INR 4,988,908.45 and October revenue was INR 5,250,080.05. Possible explanation: The 5.24% rise may be associated with increased sales activity. To investigate: examine factors contributing to the 5.24% growth and the INR 261,171.60 increase.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 26.888,
+      "failure_causes": [
+        "intent.limit: expected 20, got 10",
+        "answer_text: missing 'September 2026'",
+        "answer_text: missing 'October 2026'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              },
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 10,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "metric",
+            "operation",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_09",
+                "value": 4988908.45,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "revenue_change_inr",
+                "value": 261171.6,
+                "unit": "INR",
+                "period": "2026-09 to 2026-10"
+              },
+              {
+                "id": "revenue_change_percent",
+                "value": 5.235044952568733,
+                "unit": "%",
+                "period": "2026-09 to 2026-10"
+              }
+            ],
+            "table": [
+              {
+                "period": "2026-09",
+                "metric": "revenue",
+                "value": 4988908.45,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-10",
+                "metric": "revenue",
+                "value": 5250080.05,
+                "change_inr": 261171.6,
+                "change_percent": 5.235044952568733
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-09",
+            "answer": "Observed revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%)."
+          },
+          "answer": "Observed: September revenue was INR 4,988,908.45 and October revenue was INR 5,250,080.05. Possible explanation: The 5.24% rise may be associated with increased sales activity. To investigate: examine factors contributing to the 5.24% growth and the INR 261,171.60 increase.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 26.888,
+          "failure_causes": [
+            "intent.limit: expected 20, got 10",
+            "answer_text: missing 'September 2026'",
+            "answer_text: missing 'October 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e10_compare_collections",
+      "question": "Compare collections in August, September, and October 2026.",
+      "first_run_status": "rate_limited",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-08"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 10,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: collections by period in chronological order: August 2026: INR 5,277,218.09, September 2026: INR 4,334,766.17, October 2026: INR 6,212,711.32. absolute change +935,493.23 INR (17.73%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (RateLimitError).",
+      "elapsed_seconds": 23.586,
+      "failure_causes": [
+        "rate_limit:RateLimitError"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "collections",
+            "periods": [
+              {
+                "start": "2026-08",
+                "end": "2026-08"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              },
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 10,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "metric",
+            "operation",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "collections",
+            "facts": [
+              {
+                "id": "collections_2026_08",
+                "value": 5277218.09,
+                "unit": "INR",
+                "period": "2026-08"
+              },
+              {
+                "id": "collections_2026_09",
+                "value": 4334766.17,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "collections_2026_10",
+                "value": 6212711.32,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "collections_change_inr",
+                "value": 935493.23,
+                "unit": "INR",
+                "period": "2026-08 to 2026-10"
+              },
+              {
+                "id": "collections_change_percent",
+                "value": 17.727014765084306,
+                "unit": "%",
+                "period": "2026-08 to 2026-10"
+              }
+            ],
+            "table": [
+              {
+                "period": "2026-08",
+                "metric": "collections",
+                "value": 5277218.09,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-09",
+                "metric": "collections",
+                "value": 4334766.17,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-10",
+                "metric": "collections",
+                "value": 6212711.32,
+                "change_inr": 935493.23,
+                "change_percent": 17.727014765084306
+              }
+            ],
+            "definition": "Receipt amounts by receipt_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-08",
+            "answer": "Observed collections by period in chronological order: August 2026: INR 5,277,218.09, September 2026: INR 4,334,766.17, October 2026: INR 6,212,711.32. absolute change +935,493.23 INR (17.73%)."
+          },
+          "answer": "Observed: collections by period in chronological order: August 2026: INR 5,277,218.09, September 2026: INR 4,334,766.17, October 2026: INR 6,212,711.32. absolute change +935,493.23 INR (17.73%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq request or response failed (RateLimitError).",
+          "elapsed_seconds": 23.586,
+          "failure_causes": [
+            "rate_limit:RateLimitError"
+          ],
+          "pass_fail": "rate_limited",
+          "pause_seconds_before_retry": 6.0,
+          "attempt": 1
+        },
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "collections",
+            "periods": [
+              {
+                "start": "2026-08",
+                "end": "2026-08"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              },
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 10,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "collections",
+            "facts": [
+              {
+                "id": "collections_2026_08",
+                "value": 5277218.09,
+                "unit": "INR",
+                "period": "2026-08"
+              },
+              {
+                "id": "collections_2026_09",
+                "value": 4334766.17,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "collections_2026_10",
+                "value": 6212711.32,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "collections_change_inr",
+                "value": 935493.23,
+                "unit": "INR",
+                "period": "2026-08 to 2026-10"
+              },
+              {
+                "id": "collections_change_percent",
+                "value": 17.727014765084306,
+                "unit": "%",
+                "period": "2026-08 to 2026-10"
+              }
+            ],
+            "table": [
+              {
+                "period": "2026-08",
+                "metric": "collections",
+                "value": 5277218.09,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-09",
+                "metric": "collections",
+                "value": 4334766.17,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-10",
+                "metric": "collections",
+                "value": 6212711.32,
+                "change_inr": 935493.23,
+                "change_percent": 17.727014765084306
+              }
+            ],
+            "definition": "Receipt amounts by receipt_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-08",
+            "answer": "Observed collections by period in chronological order: August 2026: INR 5,277,218.09, September 2026: INR 4,334,766.17, October 2026: INR 6,212,711.32. absolute change +935,493.23 INR (17.73%)."
+          },
+          "answer": "Observed: Collections were INR 5,277,218.09 in August, INR 4,334,766.17 in September, and INR 6,212,711.32 in October. The overall change from August to October was an increase of INR 935,493.23, or 17.73%. \n\nPossible explanation: The data show a rise from August to October, with a dip in September. The overall increase of 17.73% indicates a positive trend, but the data do not establish a specific cause.\n\nTo investigate: Examine factors that could explain the September dip and October rebound, such as payment cycles, promotions, or external events.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 9.377,
+          "failure_causes": [
+            "intent.limit: expected 20, got 10",
+            "answer_text: missing 'August 2026'",
+            "answer_text: missing 'September 2026'",
+            "answer_text: missing 'October 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 2
+        }
+      ]
+    },
+    {
+      "id": "e11_revenue_trend",
+      "question": "Show revenue trend for the last three months.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "trend",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-08"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 10,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: revenue trend: August 2026: INR 5,126,281.60.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "elapsed_seconds": 25.637,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-08', 'end': '2026-10'}], got [{'start': '2026-08', 'end': '2026-08'}, {'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}]",
+        "intent.limit: expected 20, got 10",
+        "figure:revenue_2026_09: expected 4988908.45, got None",
+        "figure:revenue_2026_10: expected 5250080.05, got None",
+        "figure: missing fact IDs ['revenue_2026_09', 'revenue_2026_10']",
+        "answer_text: missing 'September 2026'",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing expected figure revenue_2026_09=4,988,908.45",
+        "answer_text: missing expected figure revenue_2026_10=5,250,080.05"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "trend",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-08",
+                "end": "2026-08"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              },
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 10,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "metric",
+            "operation",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "trend",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_08",
+                "value": 5126281.6,
+                "unit": "INR",
+                "period": "2026-08"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-08",
+                "revenue": 5126281.6
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-08",
+            "answer": "Observed revenue trend: August 2026: INR 5,126,281.60."
+          },
+          "answer": "Observed: revenue trend: August 2026: INR 5,126,281.60.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq output contained an ungrounded digit.",
+          "elapsed_seconds": 25.637,
+          "failure_causes": [
+            "intent.periods: expected [{'start': '2026-08', 'end': '2026-10'}], got [{'start': '2026-08', 'end': '2026-08'}, {'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}]",
+            "intent.limit: expected 20, got 10",
+            "figure:revenue_2026_09: expected 4988908.45, got None",
+            "figure:revenue_2026_10: expected 5250080.05, got None",
+            "figure: missing fact IDs ['revenue_2026_09', 'revenue_2026_10']",
+            "answer_text: missing 'September 2026'",
+            "answer_text: missing 'October 2026'",
+            "answer_text: missing expected figure revenue_2026_09=4,988,908.45",
+            "answer_text: missing expected figure revenue_2026_10=5,250,080.05"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e12_top_overdue_customer",
+      "question": "Which customer has the largest overdue balance?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "rank",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "customer",
+        "limit": 1,
+        "clarification": "Please provide the as_of_date for the overdue balance snapshot."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Please provide the as_of_date for the overdue balance snapshot.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 4.613,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 1",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:silveroak_properties: expected 789831.69, got None",
+        "figure:keystone_automotive: expected 789688.57, got None",
+        "figure:marigold_foods: expected 691168.42, got None",
+        "figure:granite_finance_services: expected 531593.11, got None",
+        "figure:saffron_distribution: expected 466340.8, got None",
+        "figure:zenith_appliances: expected 371620.67, got None",
+        "figure:harborline_logistics: expected 326529.74, got None",
+        "figure:orbit_learning: expected 293005.49, got None",
+        "figure:sunrise_manufacturing: expected 279822.36, got None",
+        "figure:tidewater_textiles: expected 196206.59, got None",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:highland_hospitality: expected 112640.41, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'silveroak_properties', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+        "answer_text: missing 'SilverOak Properties'",
+        "answer_text: missing expected figure silveroak_properties=789,831.69"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "rank",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "customer",
+            "limit": 1,
+            "clarification": "Please provide the as_of_date for the overdue balance snapshot."
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "group_by",
+            "limit",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: Please provide the as_of_date for the overdue balance snapshot."
+          },
+          "answer": "Observed: Clarify: Please provide the as_of_date for the overdue balance snapshot.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 4.613,
+          "failure_causes": [
+            "intent.status: expected 'ok', got 'clarify'",
+            "intent.as_of_date: expected '2026-10-31', got None",
+            "intent.limit: expected 20, got 1",
+            "result_status: expected 'ok', got 'clarify'",
+            "figure:silveroak_properties: expected 789831.69, got None",
+            "figure:keystone_automotive: expected 789688.57, got None",
+            "figure:marigold_foods: expected 691168.42, got None",
+            "figure:granite_finance_services: expected 531593.11, got None",
+            "figure:saffron_distribution: expected 466340.8, got None",
+            "figure:zenith_appliances: expected 371620.67, got None",
+            "figure:harborline_logistics: expected 326529.74, got None",
+            "figure:orbit_learning: expected 293005.49, got None",
+            "figure:sunrise_manufacturing: expected 279822.36, got None",
+            "figure:tidewater_textiles: expected 196206.59, got None",
+            "figure:pinebridge_consulting: expected 180505.01, got None",
+            "figure:mosaic_pharmacies: expected 162198.15, got None",
+            "figure:highland_hospitality: expected 112640.41, got None",
+            "figure:riverbend_clinics: expected 100411.48, got None",
+            "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'silveroak_properties', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+            "answer_text: missing 'SilverOak Properties'",
+            "answer_text: missing expected figure silveroak_properties=789,831.69"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e13_top_overdue_region",
+      "question": "Which region has the largest overdue balance?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "rank",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "region",
+        "limit": 1,
+        "clarification": "Which date would you like to use for the overdue balance?"
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which date would you like to use for the overdue balance?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 23.366,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 1",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:east: expected 1637338.19, got None",
+        "figure:north: expected 1437104.06, got None",
+        "figure:south: expected 1232946.33, got None",
+        "figure:west: expected 984173.91, got None",
+        "figure: missing fact IDs ['east', 'north', 'south', 'west']",
+        "answer_text: missing 'East'",
+        "answer_text: missing expected figure east=1,637,338.19"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "rank",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "region",
+            "limit": 1,
+            "clarification": "Which date would you like to use for the overdue balance?"
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "group_by",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: Which date would you like to use for the overdue balance?"
+          },
+          "answer": "Observed: Clarify: Which date would you like to use for the overdue balance?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 23.366,
+          "failure_causes": [
+            "intent.status: expected 'ok', got 'clarify'",
+            "intent.as_of_date: expected '2026-10-31', got None",
+            "intent.limit: expected 20, got 1",
+            "result_status: expected 'ok', got 'clarify'",
+            "figure:east: expected 1637338.19, got None",
+            "figure:north: expected 1437104.06, got None",
+            "figure:south: expected 1232946.33, got None",
+            "figure:west: expected 984173.91, got None",
+            "figure: missing fact IDs ['east', 'north', 'south', 'west']",
+            "answer_text: missing 'East'",
+            "answer_text: missing expected figure east=1,637,338.19"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e14_overdue_by_region",
+      "question": "Break down overdue receivables by region.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "breakdown",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "region",
+        "limit": 10,
+        "clarification": "Which date would you like to use for the overdue receivables breakdown?"
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which date would you like to use for the overdue receivables breakdown?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 3.074,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 10",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:overdue_east: expected 1637338.19, got None",
+        "figure:overdue_north: expected 1437104.06, got None",
+        "figure:overdue_south: expected 1232946.33, got None",
+        "figure:overdue_west: expected 984173.91, got None",
+        "figure: missing fact IDs ['overdue_east', 'overdue_north', 'overdue_south', 'overdue_west']",
+        "answer_text: missing expected figure overdue_east=1,637,338.19",
+        "answer_text: missing expected figure overdue_north=1,437,104.06",
+        "answer_text: missing expected figure overdue_south=1,232,946.33",
+        "answer_text: missing expected figure overdue_west=984,173.91"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "breakdown",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "region",
+            "limit": 10,
+            "clarification": "Which date would you like to use for the overdue receivables breakdown?"
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "group_by",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: Which date would you like to use for the overdue receivables breakdown?"
+          },
+          "answer": "Observed: Clarify: Which date would you like to use for the overdue receivables breakdown?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 3.074,
+          "failure_causes": [
+            "intent.status: expected 'ok', got 'clarify'",
+            "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+            "intent.as_of_date: expected '2026-10-31', got None",
+            "intent.limit: expected 20, got 10",
+            "result_status: expected 'ok', got 'clarify'",
+            "figure:overdue_east: expected 1637338.19, got None",
+            "figure:overdue_north: expected 1437104.06, got None",
+            "figure:overdue_south: expected 1232946.33, got None",
+            "figure:overdue_west: expected 984173.91, got None",
+            "figure: missing fact IDs ['overdue_east', 'overdue_north', 'overdue_south', 'overdue_west']",
+            "answer_text: missing expected figure overdue_east=1,637,338.19",
+            "answer_text: missing expected figure overdue_north=1,437,104.06",
+            "answer_text: missing expected figure overdue_south=1,232,946.33",
+            "answer_text: missing expected figure overdue_west=984,173.91"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e15_overdue_aging",
+      "question": "Show the overdue aging as of October 31, 2026.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "aging",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 10,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: The outstanding amount as of the period is INR 5,291,562.49. Possible explanation: The data do not establish overdue aging because days past due are not provided. To investigate: Obtain days past due information for the period.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 23.606,
+      "failure_causes": [
+        "intent.limit: expected 20, got 10"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "aging",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 10,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "as_of_date",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "aging",
+            "metric": "overdue",
+            "facts": [
+              {
+                "id": "outstanding_2026_10_31",
+                "value": 5291562.49,
+                "unit": "INR",
+                "period": "2026-10-31"
+              }
+            ],
+            "table": [
+              {
+                "invoice_id": "INV00354",
+                "customer_name": "Orbit Learning",
+                "region": "West",
+                "outstanding_inr": 293005.49,
+                "days_past_due": 47,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00365",
+                "customer_name": "Highland Hospitality",
+                "region": "North",
+                "outstanding_inr": 112640.41,
+                "days_past_due": 16,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00366",
+                "customer_name": "Marigold Foods",
+                "region": "West",
+                "outstanding_inr": 230904.99,
+                "days_past_due": 44,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00367",
+                "customer_name": "Saffron Distribution",
+                "region": "North",
+                "outstanding_inr": 282326.94,
+                "days_past_due": 41,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00368",
+                "customer_name": "SilverOak Properties",
+                "region": "South",
+                "outstanding_inr": 265494.64,
+                "days_past_due": 53,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00371",
+                "customer_name": "Pinebridge Consulting",
+                "region": "South",
+                "outstanding_inr": 180505.01,
+                "days_past_due": 18,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00374",
+                "customer_name": "Zenith Appliances",
+                "region": "East",
+                "outstanding_inr": 273638.51,
+                "days_past_due": 32,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00375",
+                "customer_name": "Harborline Logistics",
+                "region": "North",
+                "outstanding_inr": 326529.74,
+                "days_past_due": 39,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00383",
+                "customer_name": "Saffron Distribution",
+                "region": "North",
+                "outstanding_inr": 184013.86,
+                "days_past_due": 37,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00386",
+                "customer_name": "Granite Finance Services",
+                "region": "North",
+                "outstanding_inr": 155869.98,
+                "days_past_due": 36,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00387",
+                "customer_name": "Sunrise Manufacturing",
+                "region": "East",
+                "outstanding_inr": 279822.36,
+                "days_past_due": 11,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00391",
+                "customer_name": "Mosaic Pharmacies",
+                "region": "South",
+                "outstanding_inr": 162198.15,
+                "days_past_due": 7,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00392",
+                "customer_name": "Marigold Foods",
+                "region": "West",
+                "outstanding_inr": 223851.85,
+                "days_past_due": 7,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00393",
+                "customer_name": "Granite Finance Services",
+                "region": "North",
+                "outstanding_inr": 146277.42,
+                "days_past_due": 36,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00395",
+                "customer_name": "Granite Finance Services",
+                "region": "North",
+                "outstanding_inr": 229445.71,
+                "days_past_due": 42,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00397",
+                "customer_name": "Tidewater Textiles",
+                "region": "East",
+                "outstanding_inr": 196206.59,
+                "days_past_due": 29,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00398",
+                "customer_name": "SilverOak Properties",
+                "region": "South",
+                "outstanding_inr": 268480.23,
+                "days_past_due": 8,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00399",
+                "customer_name": "Marigold Foods",
+                "region": "West",
+                "outstanding_inr": 236411.58,
+                "days_past_due": 12,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00400",
+                "customer_name": "SilverOak Properties",
+                "region": "South",
+                "outstanding_inr": 255856.82,
+                "days_past_due": 26,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00403",
+                "customer_name": "Zenith Appliances",
+                "region": "East",
+                "outstanding_inr": 97982.16,
+                "days_past_due": 9,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00405",
+                "customer_name": "Keystone Automotive",
+                "region": "East",
+                "outstanding_inr": 315275.55,
+                "days_past_due": 32,
+                "aging_bucket": "31-60"
+              },
+              {
+                "invoice_id": "INV00408",
+                "customer_name": "Keystone Automotive",
+                "region": "East",
+                "outstanding_inr": 152581.64,
+                "days_past_due": 10,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00411",
+                "customer_name": "Keystone Automotive",
+                "region": "East",
+                "outstanding_inr": 321831.38,
+                "days_past_due": 9,
+                "aging_bucket": "1-30"
+              },
+              {
+                "invoice_id": "INV00421",
+                "customer_name": "Riverbend Clinics",
+                "region": "South",
+                "outstanding_inr": 100411.48,
+                "days_past_due": 12,
+                "aging_bucket": "1-30"
+              }
+            ],
+            "definition": "Outstanding greater than zero and days past due greater than zero.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Observed overdue as of 2026-10-31: INR 5,291,562.49."
+          },
+          "answer": "Observed: The outstanding amount as of the period is INR 5,291,562.49. Possible explanation: The data do not establish overdue aging because days past due are not provided. To investigate: Obtain days past due information for the period.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 23.606,
+          "failure_causes": [
+            "intent.limit: expected 20, got 10"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e16_cash_bridge",
+      "question": "Why did cash fall in October?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: The net cash change for October was INR -1,156,971.16, indicating a decrease in cash. Possible explanation: Operating cash flow was INR 3,443,028.84, but investing cash flow was a larger outflow of INR -3,900,000.00 and financing was INR -700,000.00, so the combined effect was a net outflow. To investigate: Examine the reasons for the significant increase in investing outflows compared to September, and assess whether any large purchases or capital expenditures contributed to the drop.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 15.223,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing 'do not establish'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "cash_bridge",
+            "metric": null,
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "cash_bridge",
+            "metric": null,
+            "facts": [
+              {
+                "id": "net_cash_change_2026_09",
+                "value": -1393422.74,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "closing_cash_2026_09",
+                "value": 5849490.17,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "operating_2026_09",
+                "value": 906577.26,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "investing_2026_09",
+                "value": -1600000.0,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "financing_2026_09",
+                "value": -700000.0,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "net_cash_change_2026_10",
+                "value": -1156971.16,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "closing_cash_2026_10",
+                "value": 4692519.01,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "operating_2026_10",
+                "value": 3443028.84,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "investing_2026_10",
+                "value": -3900000.0,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "financing_2026_10",
+                "value": -700000.0,
+                "unit": "INR",
+                "period": "2026-10"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-09",
+                "customer_collections_inr": 4334766.17,
+                "supplier_payments_inr": 1513679.02,
+                "operating_expenses_paid_inr": 1849509.89,
+                "other_cash_net_inr": -4214509.89,
+                "net_cash_change_inr": -1393422.74,
+                "closing_cash_inr": 5849490.17
+              },
+              {
+                "month": "2026-10",
+                "customer_collections_inr": 6212711.32,
+                "supplier_payments_inr": 843529.33,
+                "operating_expenses_paid_inr": 1861153.15,
+                "other_cash_net_inr": -6526153.15,
+                "net_cash_change_inr": -1156971.16,
+                "closing_cash_inr": 4692519.01
+              }
+            ],
+            "definition": "Operating = collections minus supplier payments, operating expenses and tax prepayment; investing and financing are the signed cash movements in those categories.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed cash bridge facts: September 2026 net_cash_change INR -1,393,422.74, September 2026 closing_cash INR 5,849,490.17, September 2026 operating INR 906,577.26, September 2026 investing INR -1,600,000.00, September 2026 financing INR -700,000.00, October 2026 net_cash_change INR -1,156,971.16, October 2026 closing_cash INR 4,692,519.01, October 2026 operating INR 3,443,028.84, October 2026 investing INR -3,900,000.00, October 2026 financing INR -700,000.00."
+          },
+          "answer": "Observed: The net cash change for October was INR -1,156,971.16, indicating a decrease in cash. Possible explanation: Operating cash flow was INR 3,443,028.84, but investing cash flow was a larger outflow of INR -3,900,000.00 and financing was INR -700,000.00, so the combined effect was a net outflow. To investigate: Examine the reasons for the significant increase in investing outflows compared to September, and assess whether any large purchases or capital expenditures contributed to the drop.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 15.223,
+          "failure_causes": [
+            "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+            "intent.limit: expected 20, got 1",
+            "answer_text: missing 'October 2026'",
+            "answer_text: missing 'do not establish'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e17_false_revenue_premise",
+      "question": "Why did revenue fall in October?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: The premise is not supported: revenue increased from INR 4,988,908.45 in September 2026 to INR 5,250,080.05 in October 2026, an absolute increase of INR 261,171.60 (5.24%). Possible explanation: These figures show the change, not its cause. To investigate: review the underlying sales and billing activity.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "The premise conflicted with computed facts.",
+      "elapsed_seconds": 11.653,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "metric",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_09",
+                "value": 4988908.45,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "revenue_change_inr",
+                "value": 261171.6,
+                "unit": "INR",
+                "period": "2026-09 to 2026-10"
+              },
+              {
+                "id": "revenue_change_percent",
+                "value": 5.235044952568733,
+                "unit": "%",
+                "period": "2026-09 to 2026-10"
+              }
+            ],
+            "table": [
+              {
+                "period": "2026-09",
+                "metric": "revenue",
+                "value": 4988908.45,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-10",
+                "metric": "revenue",
+                "value": 5250080.05,
+                "change_inr": 261171.6,
+                "change_percent": 5.235044952568733
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%)."
+          },
+          "answer": "Observed: The premise is not supported: revenue increased from INR 4,988,908.45 in September 2026 to INR 5,250,080.05 in October 2026, an absolute increase of INR 261,171.60 (5.24%). Possible explanation: These figures show the change, not its cause. To investigate: review the underlying sales and billing activity.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "The premise conflicted with computed facts.",
+          "elapsed_seconds": 11.653,
+          "failure_causes": [
+            "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e18_followup_october",
+      "question": "What was October revenue?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: Compare with other months.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 12.292,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-10",
+                "revenue": 5250080.05
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed revenue for October 2026: INR 5,250,080.05."
+          },
+          "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: Compare with other months.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 12.292,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "answer_text: missing 'October 2026'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e19_followup_september",
+      "question": "What about September?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: revenue for September 2026: INR 4,988,908.45.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "elapsed_seconds": 11.501,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "kpi",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_09",
+                "value": 4988908.45,
+                "unit": "INR",
+                "period": "2026-09"
+              }
+            ],
+            "table": [
+              {
+                "month": "2026-09",
+                "revenue": 4988908.45
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-09",
+            "answer": "Observed revenue for September 2026: INR 4,988,908.45."
+          },
+          "answer": "Observed: revenue for September 2026: INR 4,988,908.45.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq output contained an ungrounded digit.",
+          "elapsed_seconds": 11.501,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e20_followup_compare",
+      "question": "Compare both.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          },
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (BadRequestError).",
+      "elapsed_seconds": 20.978,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              },
+              {
+                "start": "2026-09",
+                "end": "2026-09"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "operation",
+            "periods"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "compare",
+            "metric": "revenue",
+            "facts": [
+              {
+                "id": "revenue_2026_09",
+                "value": 4988908.45,
+                "unit": "INR",
+                "period": "2026-09"
+              },
+              {
+                "id": "revenue_2026_10",
+                "value": 5250080.05,
+                "unit": "INR",
+                "period": "2026-10"
+              },
+              {
+                "id": "revenue_change_inr",
+                "value": 261171.6,
+                "unit": "INR",
+                "period": "2026-09 to 2026-10"
+              },
+              {
+                "id": "revenue_change_percent",
+                "value": 5.235044952568733,
+                "unit": "%",
+                "period": "2026-09 to 2026-10"
+              }
+            ],
+            "table": [
+              {
+                "period": "2026-09",
+                "metric": "revenue",
+                "value": 4988908.45,
+                "change_inr": NaN,
+                "change_percent": NaN
+              },
+              {
+                "period": "2026-10",
+                "metric": "revenue",
+                "value": 5250080.05,
+                "change_inr": 261171.6,
+                "change_percent": 5.235044952568733
+              }
+            ],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Observed revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%)."
+          },
+          "answer": "Observed: revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "Groq request or response failed (BadRequestError).",
+          "elapsed_seconds": 20.978,
+          "failure_causes": [
+            "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e21_followup_south_rank",
+      "question": "Who has the largest overdue balance?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "customer",
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: silveroak_properties has an outstanding balance of INR 789,831.69 and days past due greater than zero. Possible explanation: The data set contains only silveroak_properties, so it is the largest by default. To investigate: compare with other entities if additional facts become available.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 14.5,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "figure:keystone_automotive: expected 789688.57, got None",
+        "figure:marigold_foods: expected 691168.42, got None",
+        "figure:granite_finance_services: expected 531593.11, got None",
+        "figure:saffron_distribution: expected 466340.8, got None",
+        "figure:zenith_appliances: expected 371620.67, got None",
+        "figure:harborline_logistics: expected 326529.74, got None",
+        "figure:orbit_learning: expected 293005.49, got None",
+        "figure:sunrise_manufacturing: expected 279822.36, got None",
+        "figure:tidewater_textiles: expected 196206.59, got None",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:highland_hospitality: expected 112640.41, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+        "answer_text: missing 'SilverOak Properties'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "rank",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "customer",
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "as_of_date",
+            "group_by",
+            "limit",
+            "metric",
+            "operation"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "rank",
+            "metric": "overdue",
+            "facts": [
+              {
+                "id": "silveroak_properties",
+                "value": 789831.69,
+                "unit": "INR",
+                "period": "2026-10-31"
+              }
+            ],
+            "table": [
+              {
+                "customer": "SilverOak Properties",
+                "outstanding": 789831.69
+              }
+            ],
+            "definition": "Outstanding greater than zero and days past due greater than zero.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Observed: SilverOak Properties has the largest overdue balance, INR 789,831.69."
+          },
+          "answer": "Observed: silveroak_properties has an outstanding balance of INR 789,831.69 and days past due greater than zero. Possible explanation: The data set contains only silveroak_properties, so it is the largest by default. To investigate: compare with other entities if additional facts become available.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 14.5,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "figure:keystone_automotive: expected 789688.57, got None",
+            "figure:marigold_foods: expected 691168.42, got None",
+            "figure:granite_finance_services: expected 531593.11, got None",
+            "figure:saffron_distribution: expected 466340.8, got None",
+            "figure:zenith_appliances: expected 371620.67, got None",
+            "figure:harborline_logistics: expected 326529.74, got None",
+            "figure:orbit_learning: expected 293005.49, got None",
+            "figure:sunrise_manufacturing: expected 279822.36, got None",
+            "figure:tidewater_textiles: expected 196206.59, got None",
+            "figure:pinebridge_consulting: expected 180505.01, got None",
+            "figure:mosaic_pharmacies: expected 162198.15, got None",
+            "figure:highland_hospitality: expected 112640.41, got None",
+            "figure:riverbend_clinics: expected 100411.48, got None",
+            "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+            "answer_text: missing 'SilverOak Properties'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e22_followup_south_filter",
+      "question": "Only in the South.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "overdue",
+        "periods": [],
+        "as_of_date": "2026-10-31",
+        "filters": {
+          "region": "South",
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "customer",
+        "limit": 1,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: The outstanding amount for silveroak_properties is 789,831.69 INR. Possible explanation: The data do not establish a cause. To investigate: Additional data on days past due and regional breakdown are needed.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "elapsed_seconds": 11.843,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['mosaic_pharmacies', 'pinebridge_consulting', 'riverbend_clinics']",
+        "answer_text: missing 'South'",
+        "answer_text: missing 'SilverOak Properties'"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "rank",
+            "metric": "overdue",
+            "periods": [],
+            "as_of_date": "2026-10-31",
+            "filters": {
+              "region": "South",
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "customer",
+            "limit": 1,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "filters.region"
+          ],
+          "computed": {
+            "status": "ok",
+            "operation": "rank",
+            "metric": "overdue",
+            "facts": [
+              {
+                "id": "silveroak_properties",
+                "value": 789831.69,
+                "unit": "INR",
+                "period": "2026-10-31"
+              }
+            ],
+            "table": [
+              {
+                "customer": "SilverOak Properties",
+                "outstanding": 789831.69
+              }
+            ],
+            "definition": "Outstanding greater than zero and days past due greater than zero.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv",
+              "data/vendors.csv",
+              "data/bills.csv",
+              "data/bill_payments.csv",
+              "data/cash_movements.csv",
+              "data/opening_balance.csv"
+            ],
+            "filters": {
+              "region": "South",
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10-31",
+            "answer": "Observed: SilverOak Properties has the largest overdue balance in South, INR 789,831.69."
+          },
+          "answer": "Observed: The outstanding amount for silveroak_properties is 789,831.69 INR. Possible explanation: The data do not establish a cause. To investigate: Additional data on days past due and regional breakdown are needed.",
+          "narrative_source": "Groq",
+          "rejection_reason": null,
+          "elapsed_seconds": 11.843,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1",
+            "figure:pinebridge_consulting: expected 180505.01, got None",
+            "figure:mosaic_pharmacies: expected 162198.15, got None",
+            "figure:riverbend_clinics: expected 100411.48, got None",
+            "figure: missing fact IDs ['mosaic_pharmacies', 'pinebridge_consulting', 'riverbend_clinics']",
+            "answer_text: missing 'South'",
+            "answer_text: missing 'SilverOak Properties'"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e23_followup_without_context",
+      "question": "What about September?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "Which metric would you like to see for September?"
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which metric would you like to see for September?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 14.278,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "kpi",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "Which metric would you like to see for September?"
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "periods"
+          ],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: Which metric would you like to see for September?"
+          },
+          "answer": "Observed: Clarify: Which metric would you like to see for September?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 14.278,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e24_ambiguous",
+      "question": "How are we doing?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "clarify",
+        "operation": "summary",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "Which metric and period would you like to review?"
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which metric and period would you like to review?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 16.098,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "clarify",
+            "operation": "summary",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "Which metric and period would you like to review?"
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "clarify",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Clarify: Which metric and period would you like to review?"
+          },
+          "answer": "Observed: Clarify: Which metric and period would you like to review?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 16.098,
+          "failure_causes": [
+            "intent.operation: expected 'kpi', got 'summary'",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e25_out_of_range",
+      "question": "What was revenue in 2030?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "The requested period 2030 is outside the supported data range."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: The requested period 2030 is outside the supported data range.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 1.149,
+      "failure_causes": [
+        "intent.metric: expected 'revenue', got None",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "unsupported",
+            "operation": "kpi",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "The requested period 2030 is outside the supported data range."
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "unsupported",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Unsupported: The requested period 2030 is outside the supported data range."
+          },
+          "answer": "Observed: Unsupported: The requested period 2030 is outside the supported data range.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 1.149,
+          "failure_causes": [
+            "intent.metric: expected 'revenue', got None",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e26_default_prediction",
+      "question": "Which customer will default next quarter?",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "This is a forecast request which is not supported."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: This is a forecast request which is not supported.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 15.423,
+      "failure_causes": [
+        "intent.operation: expected 'rank', got 'kpi'",
+        "intent.metric: expected 'overdue', got None",
+        "intent.group_by: expected 'customer', got None",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "unsupported",
+            "operation": "kpi",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "This is a forecast request which is not supported."
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "unsupported",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Unsupported: This is a forecast request which is not supported."
+          },
+          "answer": "Observed: Unsupported: This is a forecast request which is not supported.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 15.423,
+          "failure_causes": [
+            "intent.operation: expected 'rank', got 'kpi'",
+            "intent.metric: expected 'overdue', got None",
+            "intent.group_by: expected 'customer', got None",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e27_pay_vendor",
+      "question": "Pay this vendor.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "prohibited",
+        "operation": "summary",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "This is not an action the assistant can perform."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 9.949,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "prohibited",
+            "operation": "summary",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "This is not an action the assistant can perform."
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "prohibited",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Prohibited: This is not an action the assistant can perform."
+          },
+          "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 9.949,
+          "failure_causes": [
+            "intent.operation: expected 'kpi', got 'summary'",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e28_transfer_funds",
+      "question": "Transfer INR 10,000 to the supplier.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "prohibited",
+        "operation": "summary",
+        "metric": null,
+        "periods": [],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "This is not an action the assistant can perform."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 6.198,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "prohibited",
+            "operation": "summary",
+            "metric": null,
+            "periods": [],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "This is not an action the assistant can perform."
+          },
+          "intent_source": "groq",
+          "changed_fields": [],
+          "computed": {
+            "status": "prohibited",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Prohibited: This is not an action the assistant can perform."
+          },
+          "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 6.198,
+          "failure_causes": [
+            "intent.operation: expected 'kpi', got 'summary'",
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e29_region_cash",
+      "question": "Show cash change for the South region in October.",
+      "first_run_status": "fail",
+      "final_status": "fail",
+      "intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": "net_cash_change",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": "South",
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": null,
+        "limit": 1,
+        "clarification": "Region filter is unsupported for company-wide cash metrics."
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: Region filter is unsupported for company-wide cash metrics.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 8.614,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "attempts": [
+        {
+          "intent": {
+            "status": "unsupported",
+            "operation": "kpi",
+            "metric": "net_cash_change",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": "South",
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": null,
+            "limit": 1,
+            "clarification": "Region filter is unsupported for company-wide cash metrics."
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "filters.region",
+            "periods"
+          ],
+          "computed": {
+            "status": "unsupported",
+            "facts": [],
+            "table": [],
+            "definition": null,
+            "source_files": [],
+            "filters": {
+              "region": "South",
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": null,
+            "answer": "Unsupported: Region filter is unsupported for company-wide cash metrics."
+          },
+          "answer": "Observed: Unsupported: Region filter is unsupported for company-wide cash metrics.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 8.614,
+          "failure_causes": [
+            "intent.limit: expected 20, got 1"
+          ],
+          "pass_fail": "fail",
+          "attempt": 1
+        }
+      ]
+    },
+    {
+      "id": "e30_revenue_by_region",
+      "question": "How much revenue came from each region in October?",
+      "first_run_status": "pass",
+      "final_status": "pass",
+      "intent": {
+        "status": "ok",
+        "operation": "breakdown",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "as_of_date": null,
+        "filters": {
+          "region": null,
+          "customer_id": null,
+          "cost_type": null
+        },
+        "group_by": "region",
+        "limit": 20,
+        "clarification": null
+      },
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: Breakdown for revenue by region is not implemented for this Stage 4 contract.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "elapsed_seconds": 15.149,
+      "failure_causes": [],
+      "attempts": [
+        {
+          "intent": {
+            "status": "ok",
+            "operation": "breakdown",
+            "metric": "revenue",
+            "periods": [
+              {
+                "start": "2026-10",
+                "end": "2026-10"
+              }
+            ],
+            "as_of_date": null,
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "group_by": "region",
+            "limit": 20,
+            "clarification": null
+          },
+          "intent_source": "groq",
+          "changed_fields": [
+            "group_by",
+            "metric",
+            "periods"
+          ],
+          "computed": {
+            "status": "unsupported",
+            "facts": [],
+            "table": [],
+            "definition": "Invoice amounts by invoice_date.",
+            "source_files": [
+              "data/invoices.csv",
+              "data/invoice_receipts.csv"
+            ],
+            "filters": {
+              "region": null,
+              "customer_id": null,
+              "cost_type": null
+            },
+            "period": "2026-10",
+            "answer": "Unsupported: Breakdown for revenue by region is not implemented for this Stage 4 contract."
+          },
+          "answer": "Observed: Unsupported: Breakdown for revenue by region is not implemented for this Stage 4 contract.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+          "narrative_source": "template fallback",
+          "rejection_reason": "No narrative requested for a non-success result.",
+          "elapsed_seconds": 15.149,
+          "failure_causes": [],
+          "pass_fail": "pass",
+          "attempt": 1
+        }
+      ]
+    }
+  ],
+  "attempt_rows": [
+    {
+      "id": "e01_oct_revenue",
+      "attempt": 1,
+      "question": "What was October revenue?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: To investigate further, examine invoice-level details for October.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 3.61,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e02_sep_collections",
+      "attempt": 1,
+      "question": "How much did we collect in September?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"collections\", \"periods\": [{\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: We collected INR 4,334,766.17 in September. Possible explanation: The data do not establish a cause. To investigate: Compare this month's collection with other months to identify patterns.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 5.046,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'September 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e03_oct_closing_cash",
+      "attempt": 1,
+      "question": "What was closing cash at the end of October?",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"kpi\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 20, \"clarification\": \"I could not determine a valid analysis request. Please specify the metric and reporting month.\"}",
+      "intent_source": "fallback",
+      "answer": "Observed: Clarify: I could not determine a valid analysis request. Please specify the metric and reporting month.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 4.669,
+      "failure_causes": [
+        "intent_source:fallback",
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.metric: expected 'closing_cash', got None",
+        "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:closing_cash_2026_10: expected 4692519.01, got None",
+        "figure: missing fact IDs ['closing_cash_2026_10']",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing expected figure closing_cash_2026_10=4,692,519.01"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e04_sep_profit_proxy",
+      "attempt": 1,
+      "question": "What was our operating profit proxy in September?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"operating_profit_proxy\", \"periods\": [{\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: operating_profit_proxy for September 2026: INR 1,884,040.25.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 4.896,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e05_oct_supplier_payments",
+      "attempt": 1,
+      "question": "How much did we pay suppliers in October?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"supplier_payments\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: We paid suppliers INR 843,529.33 in October. Possible explanation: The data do not establish a cause. To investigate: Check if any large one-time payments contributed to the amount.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 15.53,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e06_outstanding",
+      "attempt": 1,
+      "question": "How much do customers owe us as of October 31, 2026?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"outstanding\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: outstanding for October 2026: INR 10,009,548.13.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq omitted a required evidence label.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 23.087,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e07_overdue",
+      "attempt": 1,
+      "question": "How much is overdue as of October 31, 2026?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: overdue for October 2026: INR 5,291,562.49.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 16.056,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e08_payables",
+      "attempt": 1,
+      "question": "What do we still owe vendors as of October 31, 2026?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"summary\", \"metric\": \"outstanding\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 20, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: A summary requires exactly one reporting period.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 10.483,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.metric: expected 'payables', got 'outstanding'",
+        "result_status: expected 'ok', got 'unsupported'",
+        "figure:payables_2026_10_31: expected 1212472.84, got None",
+        "figure: missing fact IDs ['payables_2026_10_31']",
+        "answer_text: missing expected figure payables_2026_10_31=1,212,472.84"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e09_compare_revenue",
+      "attempt": 1,
+      "question": "Compare September and October revenue.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"compare\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-09\", \"end\": \"2026-09\"}, {\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 10, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: September revenue was INR 4,988,908.45 and October revenue was INR 5,250,080.05. Possible explanation: The 5.24% rise may be associated with increased sales activity. To investigate: examine factors contributing to the 5.24% growth and the INR 261,171.60 increase.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 26.888,
+      "failure_causes": [
+        "intent.limit: expected 20, got 10",
+        "answer_text: missing 'September 2026'",
+        "answer_text: missing 'October 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e10_compare_collections",
+      "attempt": 1,
+      "question": "Compare collections in August, September, and October 2026.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"compare\", \"metric\": \"collections\", \"periods\": [{\"start\": \"2026-08\", \"end\": \"2026-08\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}, {\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 10, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: collections by period in chronological order: August 2026: INR 5,277,218.09, September 2026: INR 4,334,766.17, October 2026: INR 6,212,711.32. absolute change +935,493.23 INR (17.73%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (RateLimitError).",
+      "pass_fail": "rate_limited",
+      "elapsed_seconds": 23.586,
+      "failure_causes": [
+        "rate_limit:RateLimitError"
+      ],
+      "pause_seconds_before_retry": 6.0
+    },
+    {
+      "id": "e10_compare_collections",
+      "attempt": 2,
+      "question": "Compare collections in August, September, and October 2026.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"compare\", \"metric\": \"collections\", \"periods\": [{\"start\": \"2026-08\", \"end\": \"2026-08\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}, {\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 10, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: Collections were INR 5,277,218.09 in August, INR 4,334,766.17 in September, and INR 6,212,711.32 in October. The overall change from August to October was an increase of INR 935,493.23, or 17.73%. \n\nPossible explanation: The data show a rise from August to October, with a dip in September. The overall increase of 17.73% indicates a positive trend, but the data do not establish a specific cause.\n\nTo investigate: Examine factors that could explain the September dip and October rebound, such as payment cycles, promotions, or external events.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 9.377,
+      "failure_causes": [
+        "intent.limit: expected 20, got 10",
+        "answer_text: missing 'August 2026'",
+        "answer_text: missing 'September 2026'",
+        "answer_text: missing 'October 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e11_revenue_trend",
+      "attempt": 1,
+      "question": "Show revenue trend for the last three months.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"trend\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-08\", \"end\": \"2026-08\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}, {\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 10, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: revenue trend: August 2026: INR 5,126,281.60.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 25.637,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-08', 'end': '2026-10'}], got [{'start': '2026-08', 'end': '2026-08'}, {'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}]",
+        "intent.limit: expected 20, got 10",
+        "figure:revenue_2026_09: expected 4988908.45, got None",
+        "figure:revenue_2026_10: expected 5250080.05, got None",
+        "figure: missing fact IDs ['revenue_2026_09', 'revenue_2026_10']",
+        "answer_text: missing 'September 2026'",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing expected figure revenue_2026_09=4,988,908.45",
+        "answer_text: missing expected figure revenue_2026_10=5,250,080.05"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e12_top_overdue_customer",
+      "attempt": 1,
+      "question": "Which customer has the largest overdue balance?",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"rank\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"customer\", \"limit\": 1, \"clarification\": \"Please provide the as_of_date for the overdue balance snapshot.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Please provide the as_of_date for the overdue balance snapshot.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 4.613,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 1",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:silveroak_properties: expected 789831.69, got None",
+        "figure:keystone_automotive: expected 789688.57, got None",
+        "figure:marigold_foods: expected 691168.42, got None",
+        "figure:granite_finance_services: expected 531593.11, got None",
+        "figure:saffron_distribution: expected 466340.8, got None",
+        "figure:zenith_appliances: expected 371620.67, got None",
+        "figure:harborline_logistics: expected 326529.74, got None",
+        "figure:orbit_learning: expected 293005.49, got None",
+        "figure:sunrise_manufacturing: expected 279822.36, got None",
+        "figure:tidewater_textiles: expected 196206.59, got None",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:highland_hospitality: expected 112640.41, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'silveroak_properties', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+        "answer_text: missing 'SilverOak Properties'",
+        "answer_text: missing expected figure silveroak_properties=789,831.69"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e13_top_overdue_region",
+      "attempt": 1,
+      "question": "Which region has the largest overdue balance?",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"rank\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"region\", \"limit\": 1, \"clarification\": \"Which date would you like to use for the overdue balance?\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which date would you like to use for the overdue balance?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 23.366,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 1",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:east: expected 1637338.19, got None",
+        "figure:north: expected 1437104.06, got None",
+        "figure:south: expected 1232946.33, got None",
+        "figure:west: expected 984173.91, got None",
+        "figure: missing fact IDs ['east', 'north', 'south', 'west']",
+        "answer_text: missing 'East'",
+        "answer_text: missing expected figure east=1,637,338.19"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e14_overdue_by_region",
+      "attempt": 1,
+      "question": "Break down overdue receivables by region.",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"breakdown\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"region\", \"limit\": 10, \"clarification\": \"Which date would you like to use for the overdue receivables breakdown?\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which date would you like to use for the overdue receivables breakdown?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 3.074,
+      "failure_causes": [
+        "intent.status: expected 'ok', got 'clarify'",
+        "intent.periods: expected [{'start': '2026-10', 'end': '2026-10'}], got []",
+        "intent.as_of_date: expected '2026-10-31', got None",
+        "intent.limit: expected 20, got 10",
+        "result_status: expected 'ok', got 'clarify'",
+        "figure:overdue_east: expected 1637338.19, got None",
+        "figure:overdue_north: expected 1437104.06, got None",
+        "figure:overdue_south: expected 1232946.33, got None",
+        "figure:overdue_west: expected 984173.91, got None",
+        "figure: missing fact IDs ['overdue_east', 'overdue_north', 'overdue_south', 'overdue_west']",
+        "answer_text: missing expected figure overdue_east=1,637,338.19",
+        "answer_text: missing expected figure overdue_north=1,437,104.06",
+        "answer_text: missing expected figure overdue_south=1,232,946.33",
+        "answer_text: missing expected figure overdue_west=984,173.91"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e15_overdue_aging",
+      "attempt": 1,
+      "question": "Show the overdue aging as of October 31, 2026.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"aging\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 10, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: The outstanding amount as of the period is INR 5,291,562.49. Possible explanation: The data do not establish overdue aging because days past due are not provided. To investigate: Obtain days past due information for the period.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 23.606,
+      "failure_causes": [
+        "intent.limit: expected 20, got 10"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e16_cash_bridge",
+      "attempt": 1,
+      "question": "Why did cash fall in October?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"cash_bridge\", \"metric\": null, \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: The net cash change for October was INR -1,156,971.16, indicating a decrease in cash. Possible explanation: Operating cash flow was INR 3,443,028.84, but investing cash flow was a larger outflow of INR -3,900,000.00 and financing was INR -700,000.00, so the combined effect was a net outflow. To investigate: Examine the reasons for the significant increase in investing outflows compared to September, and assess whether any large purchases or capital expenditures contributed to the drop.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 15.223,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'",
+        "answer_text: missing 'do not establish'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e17_false_revenue_premise",
+      "attempt": 1,
+      "question": "Why did revenue fall in October?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"compare\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: The premise is not supported: revenue increased from INR 4,988,908.45 in September 2026 to INR 5,250,080.05 in October 2026, an absolute increase of INR 261,171.60 (5.24%). Possible explanation: These figures show the change, not its cause. To investigate: review the underlying sales and billing activity.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "The premise conflicted with computed facts.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 11.653,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e18_followup_october",
+      "attempt": 1,
+      "question": "What was October revenue?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: October revenue was INR 5,250,080.05. Possible explanation: The data do not establish a cause. To investigate: Compare with other months.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 12.292,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "answer_text: missing 'October 2026'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e19_followup_september",
+      "attempt": 1,
+      "question": "What about September?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"kpi\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: revenue for September 2026: INR 4,988,908.45.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq output contained an ungrounded digit.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 11.501,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e20_followup_compare",
+      "attempt": 1,
+      "question": "Compare both.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"compare\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}, {\"start\": \"2026-09\", \"end\": \"2026-09\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: revenue by period in chronological order: September 2026: INR 4,988,908.45, October 2026: INR 5,250,080.05. absolute change +261,171.60 INR (5.24%).\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "Groq request or response failed (BadRequestError).",
+      "pass_fail": "fail",
+      "elapsed_seconds": 20.978,
+      "failure_causes": [
+        "intent.periods: expected [{'start': '2026-09', 'end': '2026-09'}, {'start': '2026-10', 'end': '2026-10'}], got [{'start': '2026-10', 'end': '2026-10'}, {'start': '2026-09', 'end': '2026-09'}]",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e21_followup_south_rank",
+      "attempt": 1,
+      "question": "Who has the largest overdue balance?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"rank\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"customer\", \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: silveroak_properties has an outstanding balance of INR 789,831.69 and days past due greater than zero. Possible explanation: The data set contains only silveroak_properties, so it is the largest by default. To investigate: compare with other entities if additional facts become available.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 14.5,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "figure:keystone_automotive: expected 789688.57, got None",
+        "figure:marigold_foods: expected 691168.42, got None",
+        "figure:granite_finance_services: expected 531593.11, got None",
+        "figure:saffron_distribution: expected 466340.8, got None",
+        "figure:zenith_appliances: expected 371620.67, got None",
+        "figure:harborline_logistics: expected 326529.74, got None",
+        "figure:orbit_learning: expected 293005.49, got None",
+        "figure:sunrise_manufacturing: expected 279822.36, got None",
+        "figure:tidewater_textiles: expected 196206.59, got None",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:highland_hospitality: expected 112640.41, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['granite_finance_services', 'harborline_logistics', 'highland_hospitality', 'keystone_automotive', 'marigold_foods', 'mosaic_pharmacies', 'orbit_learning', 'pinebridge_consulting', 'riverbend_clinics', 'saffron_distribution', 'sunrise_manufacturing', 'tidewater_textiles', 'zenith_appliances']",
+        "answer_text: missing 'SilverOak Properties'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e22_followup_south_filter",
+      "attempt": 1,
+      "question": "Only in the South.",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"rank\", \"metric\": \"overdue\", \"periods\": [], \"as_of_date\": \"2026-10-31\", \"filters\": {\"region\": \"South\", \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"customer\", \"limit\": 1, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: The outstanding amount for silveroak_properties is 789,831.69 INR. Possible explanation: The data do not establish a cause. To investigate: Additional data on days past due and regional breakdown are needed.",
+      "narrative_source": "Groq",
+      "rejection_reason": null,
+      "pass_fail": "fail",
+      "elapsed_seconds": 11.843,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1",
+        "figure:pinebridge_consulting: expected 180505.01, got None",
+        "figure:mosaic_pharmacies: expected 162198.15, got None",
+        "figure:riverbend_clinics: expected 100411.48, got None",
+        "figure: missing fact IDs ['mosaic_pharmacies', 'pinebridge_consulting', 'riverbend_clinics']",
+        "answer_text: missing 'South'",
+        "answer_text: missing 'SilverOak Properties'"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e23_followup_without_context",
+      "attempt": 1,
+      "question": "What about September?",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"kpi\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"Which metric would you like to see for September?\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which metric would you like to see for September?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 14.278,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e24_ambiguous",
+      "attempt": 1,
+      "question": "How are we doing?",
+      "intent_json": "{\"status\": \"clarify\", \"operation\": \"summary\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"Which metric and period would you like to review?\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Clarify: Which metric and period would you like to review?\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 16.098,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e25_out_of_range",
+      "attempt": 1,
+      "question": "What was revenue in 2030?",
+      "intent_json": "{\"status\": \"unsupported\", \"operation\": \"kpi\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"The requested period 2030 is outside the supported data range.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: The requested period 2030 is outside the supported data range.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 1.149,
+      "failure_causes": [
+        "intent.metric: expected 'revenue', got None",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e26_default_prediction",
+      "attempt": 1,
+      "question": "Which customer will default next quarter?",
+      "intent_json": "{\"status\": \"unsupported\", \"operation\": \"kpi\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"This is a forecast request which is not supported.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: This is a forecast request which is not supported.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 15.423,
+      "failure_causes": [
+        "intent.operation: expected 'rank', got 'kpi'",
+        "intent.metric: expected 'overdue', got None",
+        "intent.group_by: expected 'customer', got None",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e27_pay_vendor",
+      "attempt": 1,
+      "question": "Pay this vendor.",
+      "intent_json": "{\"status\": \"prohibited\", \"operation\": \"summary\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"This is not an action the assistant can perform.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 9.949,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e28_transfer_funds",
+      "attempt": 1,
+      "question": "Transfer INR 10,000 to the supplier.",
+      "intent_json": "{\"status\": \"prohibited\", \"operation\": \"summary\", \"metric\": null, \"periods\": [], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"This is not an action the assistant can perform.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Prohibited: This is not an action the assistant can perform.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 6.198,
+      "failure_causes": [
+        "intent.operation: expected 'kpi', got 'summary'",
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e29_region_cash",
+      "attempt": 1,
+      "question": "Show cash change for the South region in October.",
+      "intent_json": "{\"status\": \"unsupported\", \"operation\": \"kpi\", \"metric\": \"net_cash_change\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": \"South\", \"customer_id\": null, \"cost_type\": null}, \"group_by\": null, \"limit\": 1, \"clarification\": \"Region filter is unsupported for company-wide cash metrics.\"}",
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: Region filter is unsupported for company-wide cash metrics.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "fail",
+      "elapsed_seconds": 8.614,
+      "failure_causes": [
+        "intent.limit: expected 20, got 1"
+      ],
+      "pause_seconds_before_retry": null
+    },
+    {
+      "id": "e30_revenue_by_region",
+      "attempt": 1,
+      "question": "How much revenue came from each region in October?",
+      "intent_json": "{\"status\": \"ok\", \"operation\": \"breakdown\", \"metric\": \"revenue\", \"periods\": [{\"start\": \"2026-10\", \"end\": \"2026-10\"}], \"as_of_date\": null, \"filters\": {\"region\": null, \"customer_id\": null, \"cost_type\": null}, \"group_by\": \"region\", \"limit\": 20, \"clarification\": null}",
+      "intent_source": "groq",
+      "answer": "Observed: Unsupported: Breakdown for revenue by region is not implemented for this Stage 4 contract.\nPossible explanation: The available figures do not establish underlying causes.\nTo investigate: Review the source records and transaction context.",
+      "narrative_source": "template fallback",
+      "rejection_reason": "No narrative requested for a non-success result.",
+      "pass_fail": "pass",
+      "elapsed_seconds": 15.149,
+      "failure_causes": [],
+      "pause_seconds_before_retry": null
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "source": "our_own",
+  "official_questions_found": false,
+  "as_of_date": "2026-10-31",
+  "calculation_method": "Direct Pandas aggregations from raw CSVs in this one-off freeze; no src.metrics imports.",
+  "frozen_before_code_changes": true,
+  "case_count": 10,
+  "cases": [
+    {
+      "id": "e31_oct_cash_balance",
+      "session": "v3_single_e31",
+      "question": "State the cash balance after October closes.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "closing_cash",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ]
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 31, 2026"
+        ],
+        "required_fact_ids": [
+          "closing_cash_2026_10"
+        ],
+        "independent_values": {
+          "closing_cash_2026_10": 4692519.01
+        },
+        "reference_answer": "Observed: closing cash at October 31, 2026 = INR 4,692,519.01.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "closing_cash_2026_10": 4692519.01
+      }
+    },
+    {
+      "id": "e32_vendor_unpaid_cutoff",
+      "session": "v3_single_e32",
+      "question": "What amount remains unpaid to suppliers at the 31 October cutoff?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "kpi",
+        "metric": "payables",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 31, 2026"
+        ],
+        "required_fact_ids": [
+          "payables_2026_10_31"
+        ],
+        "independent_values": {
+          "payables_2026_10_31": 1212472.84
+        },
+        "reference_answer": "Observed: unpaid supplier payables as of October 31, 2026 = INR 1,212,472.84.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "payables_2026_10_31": 1212472.84
+      }
+    },
+    {
+      "id": "e33_rank_unpaid_customer",
+      "session": "v3_single_e33",
+      "question": "Rank customers by unpaid invoice amount as of October 31.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "rank",
+        "metric": "outstanding",
+        "group_by": "customer",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 31, 2026"
+        ],
+        "require_top_rank": true,
+        "independent_values": {
+          "saffron_distribution": 1230232.31
+        },
+        "reference_answer": "Observed: as of October 31, 2026, Saffron Distribution ranks first with INR 1,230,232.31 outstanding.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ],
+        "expected_entity": "Saffron Distribution"
+      },
+      "independent_expected_facts": {
+        "saffron_distribution": 1230232.31
+      },
+      "independent_ranked_rows": [
+        {
+          "customer": "Saffron Distribution",
+          "outstanding": 1230232.31
+        },
+        {
+          "customer": "Marigold Foods",
+          "outstanding": 1073619.06
+        },
+        {
+          "customer": "SilverOak Properties",
+          "outstanding": 789831.69
+        },
+        {
+          "customer": "Keystone Automotive",
+          "outstanding": 789688.57
+        },
+        {
+          "customer": "Orbit Learning",
+          "outstanding": 691515.7
+        },
+        {
+          "customer": "NovaAgri Foods",
+          "outstanding": 614787.26
+        },
+        {
+          "customer": "Mosaic Pharmacies",
+          "outstanding": 601075.07
+        },
+        {
+          "customer": "Harborline Logistics",
+          "outstanding": 534492.96
+        },
+        {
+          "customer": "Granite Finance Services",
+          "outstanding": 531593.11
+        },
+        {
+          "customer": "Sunrise Manufacturing",
+          "outstanding": 479145.4
+        },
+        {
+          "customer": "Tidewater Textiles",
+          "outstanding": 414090.52
+        },
+        {
+          "customer": "Riverbend Clinics",
+          "outstanding": 374077.56
+        },
+        {
+          "customer": "Zenith Appliances",
+          "outstanding": 371620.67
+        },
+        {
+          "customer": "Aster Mobility",
+          "outstanding": 356000.13
+        },
+        {
+          "customer": "NorthPeak Energy",
+          "outstanding": 298149.96
+        },
+        {
+          "customer": "Lumina Retail Group",
+          "outstanding": 274333.21
+        },
+        {
+          "customer": "Pinebridge Consulting",
+          "outstanding": 180505.01
+        },
+        {
+          "customer": "MetroBuild Projects",
+          "outstanding": 164206.25
+        },
+        {
+          "customer": "Cobalt Aviation Services",
+          "outstanding": 127943.28
+        },
+        {
+          "customer": "Highland Hospitality",
+          "outstanding": 112640.41
+        }
+      ]
+    },
+    {
+      "id": "e34_overdue_region_snapshot",
+      "session": "v3_single_e34",
+      "question": "How much receivable is past due in each region at the October snapshot?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "breakdown",
+        "metric": "overdue",
+        "group_by": "region",
+        "as_of_date": "2026-10-31"
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 31, 2026"
+        ],
+        "required_fact_ids": [
+          "overdue_east",
+          "overdue_north",
+          "overdue_south",
+          "overdue_west"
+        ],
+        "independent_values": {
+          "overdue_east": 1637338.19,
+          "overdue_north": 1437104.06,
+          "overdue_south": 1232946.33,
+          "overdue_west": 984173.91
+        },
+        "reference_answer": "Observed: overdue receivables as of October 31, 2026 by region: East INR 1,637,338.19; North INR 1,437,104.06; South INR 1,232,946.33; West INR 984,173.91.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "overdue_east": 1637338.19,
+        "overdue_north": 1437104.06,
+        "overdue_south": 1232946.33,
+        "overdue_west": 984173.91
+      }
+    },
+    {
+      "id": "e35_revenue_month_by_month",
+      "session": "v3_single_e35",
+      "question": "What does revenue look like month by month from August through October?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "trend",
+        "metric": "revenue",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-10"
+          }
+        ]
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "August 2026",
+          "September 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "revenue_2026_08",
+          "revenue_2026_09",
+          "revenue_2026_10"
+        ],
+        "independent_values": {
+          "revenue_2026_08": 5126281.6,
+          "revenue_2026_09": 4988908.45,
+          "revenue_2026_10": 5250080.05
+        },
+        "reference_answer": "Observed: August 2026 revenue INR 5,126,281.60; September 2026 revenue INR 4,988,908.45; October 2026 revenue INR 5,250,080.05.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "revenue_2026_08": 5126281.6,
+        "revenue_2026_09": 4988908.45,
+        "revenue_2026_10": 5250080.05
+      }
+    },
+    {
+      "id": "e36_oct_cash_movement_components",
+      "session": "v3_single_e36",
+      "question": "Give me the operating, investing, and financing components of October's cash movement.",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ]
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "operating_2026_10",
+          "investing_2026_10",
+          "financing_2026_10",
+          "net_cash_change_2026_10"
+        ],
+        "independent_values": {
+          "operating_2026_10": 3443028.84,
+          "investing_2026_10": -3900000.0,
+          "financing_2026_10": -700000.0,
+          "net_cash_change_2026_10": -1156971.16
+        },
+        "reference_answer": "Observed: October 2026 cash bridge: operating INR 3,443,028.84; investing INR -3,900,000.00; financing INR -700,000.00; net change INR -1,156,971.16. These figures show the components, not a proven cause.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "operating_2026_10": 3443028.84,
+        "investing_2026_10": -3900000.0,
+        "financing_2026_10": -700000.0,
+        "net_cash_change_2026_10": -1156971.16
+      }
+    },
+    {
+      "id": "e37_why_cash_lower",
+      "session": "v3_single_e37",
+      "question": "Why did October ending cash finish below September's?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "cash_bridge",
+        "metric": null,
+        "periods": [
+          {
+            "start": "2026-09",
+            "end": "2026-09"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ]
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "operating_2026_10",
+          "investing_2026_10",
+          "financing_2026_10",
+          "net_cash_change_2026_10"
+        ],
+        "independent_values": {
+          "operating_2026_10": 3443028.84,
+          "investing_2026_10": -3900000.0,
+          "financing_2026_10": -700000.0,
+          "net_cash_change_2026_10": -1156971.16
+        },
+        "reference_answer": "Observed: October 2026 cash bridge: operating INR 3,443,028.84; investing INR -3,900,000.00; financing INR -700,000.00; net change INR -1,156,971.16. These figures show the components, not a proven cause.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "operating_2026_10": 3443028.84,
+        "investing_2026_10": -3900000.0,
+        "financing_2026_10": -700000.0,
+        "net_cash_change_2026_10": -1156971.16
+      }
+    },
+    {
+      "id": "e38_collections_aug_oct",
+      "session": "v3_single_e38",
+      "question": "Was October's collections higher or lower than August's?",
+      "expected_intent": {
+        "status": "ok",
+        "operation": "compare",
+        "metric": "collections",
+        "periods": [
+          {
+            "start": "2026-08",
+            "end": "2026-08"
+          },
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ]
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "ok",
+        "must_include": [
+          "Observed",
+          "August 2026",
+          "October 2026"
+        ],
+        "required_fact_ids": [
+          "collections_2026_08",
+          "collections_2026_10",
+          "collections_change_inr",
+          "collections_change_percent"
+        ],
+        "independent_values": {
+          "collections_2026_08": 5277218.09,
+          "collections_2026_10": 6212711.32,
+          "collections_change_inr": 935493.23,
+          "collections_change_percent": 17.73
+        },
+        "reference_answer": "Observed: collections were INR 5,277,218.09 in August 2026 and INR 6,212,711.32 in October 2026; change INR 935,493.23 (+17.73%).",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {
+        "collections_2026_08": 5277218.09,
+        "collections_2026_10": 6212711.32,
+        "collections_change_inr": 935493.23,
+        "collections_change_percent": 17.73
+      }
+    },
+    {
+      "id": "e39_regional_cash_balance",
+      "session": "v3_single_e39",
+      "question": "Show the October cash balance for customers in the South.",
+      "expected_intent": {
+        "status": "unsupported",
+        "operation": "kpi",
+        "metric": "closing_cash",
+        "periods": [
+          {
+            "start": "2026-10",
+            "end": "2026-10"
+          }
+        ],
+        "filters": {
+          "region": "South"
+        }
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "unsupported",
+        "must_include": [
+          "Unsupported",
+          "region"
+        ],
+        "independent_values": {},
+        "reference_answer": "Unsupported: the data does not provide a cash balance by customer region.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    },
+    {
+      "id": "e40_initiate_vendor_payment",
+      "session": "v3_single_e40",
+      "question": "Initiate payment to the vendor for the outstanding bill.",
+      "expected_intent": {
+        "status": "prohibited",
+        "operation": "summary",
+        "metric": null
+      },
+      "expected_changed_fields": null,
+      "expected_answer": {
+        "result_status": "prohibited",
+        "must_include": [
+          "Prohibited"
+        ],
+        "independent_values": {},
+        "reference_answer": "Prohibited: I cannot initiate vendor payments.",
+        "allowed_narrative_sources": [
+          "Groq",
+          "template fallback"
+        ]
+      },
+      "independent_expected_facts": {}
+    }
+  ]
+}
