@@ -1,0 +1,2 @@
+evaluation/*.json text eol=crlf
+evaluation/*.csv text eol=crlf

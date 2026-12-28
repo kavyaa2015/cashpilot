@@ -26,6 +26,67 @@ from src.metrics import (
 from src.intents import IntentContract
 
 
+_RECEIVABLE_SOURCE_FILES = (
+    "data/invoices.csv",
+    "data/invoice_receipts.csv",
+    "data/customers.csv",
+)
+_CASH_BRIDGE_SOURCE_FILES = (
+    "data/invoice_receipts.csv",
+    "data/bill_payments.csv",
+    "data/cash_movements.csv",
+    "data/opening_balance.csv",
+)
+_SUMMARY_SOURCE_FILES = (
+    "data/invoices.csv",
+    "data/invoice_receipts.csv",
+    "data/bills.csv",
+    "data/bill_payments.csv",
+    "data/cash_movements.csv",
+    "data/opening_balance.csv",
+)
+_METRIC_SOURCE_FILES = {
+    "revenue": ("data/invoices.csv",),
+    "collections": ("data/invoice_receipts.csv",),
+    "supplier_payments": ("data/bill_payments.csv",),
+    "operating_expenses": ("data/cash_movements.csv",),
+    "operating_profit_proxy": (
+        "data/invoices.csv",
+        "data/bills.csv",
+        "data/cash_movements.csv",
+    ),
+    "other_cash_net": ("data/cash_movements.csv",),
+    "net_cash_change": (
+        "data/invoice_receipts.csv",
+        "data/bill_payments.csv",
+        "data/cash_movements.csv",
+    ),
+    "closing_cash": (
+        "data/opening_balance.csv",
+        "data/invoice_receipts.csv",
+        "data/bill_payments.csv",
+        "data/cash_movements.csv",
+    ),
+    "outstanding": _RECEIVABLE_SOURCE_FILES,
+    "overdue": _RECEIVABLE_SOURCE_FILES,
+    "days_past_due": _RECEIVABLE_SOURCE_FILES,
+    "payables": ("data/bills.csv", "data/bill_payments.csv"),
+}
+
+
+def _source_files_for_answer(operation: str, metric: str | None) -> list[str]:
+    if operation == "cash_bridge":
+        return list(_CASH_BRIDGE_SOURCE_FILES)
+    if operation == "summary":
+        return list(_SUMMARY_SOURCE_FILES)
+    if operation in {"rank", "aging"} or (
+        operation == "breakdown"
+        and metric in {"outstanding", "overdue", "payables"}
+    ):
+        return list(_RECEIVABLE_SOURCE_FILES)
+    return list(_METRIC_SOURCE_FILES.get(metric, ()))
+
+
 def answer_revenue_question(
     data_dir: str | Path,
     question: str,
@@ -123,7 +184,6 @@ def answer_contract_intent(
     )
     monthly = build_monthly_summary(data)
     filters = intent.filters.model_dump()
-    source_files = ["data/invoices.csv", "data/invoice_receipts.csv"]
     as_of = intent.as_of_date or "2026-10-31"
     if intent.operation in {"compare", "cash_bridge"} and intent.periods:
         period_text = intent.periods[-1].end
@@ -170,6 +230,11 @@ def answer_contract_intent(
             "period": period_text,
             "answer": "Unsupported: this operation requires a metric.",
         }
+
+    source_files = _source_files_for_answer(
+        intent.operation,
+        intent.metric,
+    )
 
     try:
         facts = []
@@ -434,25 +499,6 @@ def answer_contract_intent(
                 f"Unsupported operation: {intent.operation}"
             )
 
-        if intent.operation in {
-            "kpi",
-            "trend",
-            "compare",
-            "rank",
-            "breakdown",
-            "aging",
-            "cash_bridge",
-            "summary",
-        }:
-            source_files = [
-                "data/invoices.csv",
-                "data/invoice_receipts.csv",
-                "data/vendors.csv",
-                "data/bills.csv",
-                "data/bill_payments.csv",
-                "data/cash_movements.csv",
-                "data/opening_balance.csv",
-            ]
         result_scope = None
         if intent.operation == "rank":
             rows_returned = len(table)

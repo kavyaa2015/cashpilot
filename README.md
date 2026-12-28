@@ -19,14 +19,18 @@ python -m pip install -r requirements.txt
 ```
 
 Groq is needed for chat intent recognition and optional narrative generation.
-Set the API key in the environment before launching the app; do not commit
-keys to the repository:
+For local use, copy [`.env.example`](.env.example) to `.env` and replace the
+API-key placeholder with your key. `.env` is ignored by Git; never commit
+credentials. You can also set the variables in the process environment.
 
 ```powershell
-$env:GROQ_API_KEY = "your-key"
-# Optional: set GROQ_MODEL to a Groq-supported model configured for this app.
+Copy-Item .env.example .env
+# Edit .env and replace the GROQ_API_KEY placeholder.
 streamlit run app.py
 ```
+
+The optional `GROQ_MODEL` setting can be added to `.env`; if omitted, the app
+uses its configured default.
 
 Without a Groq key, the dashboard and HTML report remain available, but chat
 intent recognition is unavailable. The app reads the eight supplied CSVs from
